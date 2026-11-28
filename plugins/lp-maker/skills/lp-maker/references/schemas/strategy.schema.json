@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LP Strategy",
+  "type": "object",
+  "required": ["objective", "targetCV", "kpis", "narrative"],
+  "properties": {
+    "objective": {"type": "string", "description": "LPで達成したい全体目標"},
+    "targetCV": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": {"type": "string"},
+        "primaryDefinition": {"type": "string", "description": "計測上の定義"},
+        "secondary": {"type": "array", "items": {"type": "string"}},
+        "microCV": {"type": "array", "items": {"type": "string"}, "description": "中間CV"}
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": {"type": "string"},
+          "target": {"type": "string"},
+          "rationale": {"type": "string"}
+        }
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "description": "LP全体のストーリーアーク",
+      "properties": {
+        "hookAngle": {"type": "string"},
+        "promise": {"type": "string"},
+        "proof": {"type": "string"},
+        "ask": {"type": "string"}
+      }
+    },
+    "messageHierarchy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "priority": {"type": "integer"},
+          "message": {"type": "string"}
+        }
+      }
+    },
+    "competitiveAngle": {"type": "string"},
+    "trafficAssumptions": {
+      "type": "object",
+      "properties": {
+        "primarySource": {"type": "string"},
+        "intentLevel": {"type": "string"},
+        "deviceMix": {"type": "string"}
+      }
+    }
+  }
+}

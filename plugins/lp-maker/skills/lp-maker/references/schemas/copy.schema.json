@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Copywriting Output",
+  "description": "全セクション分のコピー。各セクションは独立して読める形で格納。",
+  "type": "object",
+  "required": ["language", "sections"],
+  "properties": {
+    "language": {"type": "string"},
+    "voice": {"type": "string", "description": "言語スタイル (です/ます調等)"},
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "content"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {
+            "type": "string",
+            "enum": [
+              "hero", "problem", "solution", "benefits", "features",
+              "social-proof", "testimonials", "case-study", "pricing",
+              "faq", "objection-handling", "cta", "footer", "about",
+              "comparison", "process", "guarantee", "urgency", "founder-story"
+            ]
+          },
+          "content": {
+            "type": "object",
+            "description": "セクション種別ごとに必要なフィールド",
+            "properties": {
+              "headline": {"type": "string"},
+              "subheadline": {"type": "string"},
+              "body": {"type": "string"},
+              "bullets": {"type": "array", "items": {"type": "string"}},
+              "ctaPrimary": {"type": "string"},
+              "ctaSecondary": {"type": "string"},
+              "items": {"type": "array", "items": {"type": "object"}}
+            }
+          },
+          "framework": {
+            "type": "string",
+            "description": "PASONA|QUEST|AIDA|PAS|4P|Before-After-Bridge等"
+          },
+          "psychologyTrigger": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["scarcity", "social-proof", "authority", "reciprocity", "commitment", "liking", "loss-aversion", "anchoring", "story", "specificity"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

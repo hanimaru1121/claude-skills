@@ -27,7 +27,8 @@ fi
 
 echo "== 3. メールアドレス・電話番号・ホームのパス"
 hits=$(echo "$files" | xargs grep -n -I -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(\+?1[ -.])?\(?[0-9]{3}\)?[ -.][0-9]{3}[ -.][0-9]{4}|0[0-9]{1,3}-[0-9]{2,4}-[0-9]{4}|/Users/|/home/[a-z]' 2>/dev/null \
-       | grep -v -E 'noreply@anthropic\.com|users\.noreply\.github\.com')
+       | grep -v -E 'noreply@anthropic\.com|users\.noreply\.github\.com' \
+       | grep -v -E 'example@example\.com|info@your-domain\.com|hero@[12]x\.webp|03-1234-5678|090-1234-5678|\(555\) 123-4567|000-0000-0000')  # 書式の説明に使うダミー
 [[ -n $hits ]] && { echo "$hits"; fail=1; } || echo "0件"
 
 echo "== 4. ネットから取ってきて実行する処理"

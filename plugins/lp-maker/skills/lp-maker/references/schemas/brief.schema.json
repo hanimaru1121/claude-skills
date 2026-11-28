@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LP Brief",
+  "description": "The single source of truth for an LP project. Written by lp-brief-intake, read by every downstream skill.",
+  "type": "object",
+  "required": ["project", "business", "target", "goal", "constraints"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "language", "deliveryFormat"],
+      "properties": {
+        "name": {"type": "string", "description": "プロジェクト名"},
+        "language": {"type": "string", "description": "LP本体の言語 (ja, en, etc.)"},
+        "deliveryFormat": {
+          "type": "string",
+          "enum": ["static-html", "nextjs", "astro", "hybrid"],
+          "description": "納品形態"
+        },
+        "deadline": {"type": "string", "description": "希望納期 (ISO date)"},
+        "budget": {"type": "string", "description": "予算感"}
+      }
+    },
+    "business": {
+      "type": "object",
+      "required": ["industry", "productOrService", "uniqueValue"],
+      "properties": {
+        "industry": {"type": "string"},
+        "productOrService": {"type": "string"},
+        "uniqueValue": {"type": "string", "description": "他にない強み"},
+        "priceModel": {"type": "string"},
+        "companyName": {"type": "string"},
+        "brandTone": {"type": "string", "description": "ブランドのトーン (誠実/革新的/親しみやすい等)"}
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["primaryPersona"],
+      "properties": {
+        "primaryPersona": {"type": "string", "description": "メインターゲット概要"},
+        "demographics": {"type": "string"},
+        "painPoints": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "goals": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "required": ["primaryCV", "kpi"],
+      "properties": {
+        "primaryCV": {
+          "type": "string",
+          "description": "メインコンバージョン (購入/お問い合わせ/資料DL/登録など)"
+        },
+        "secondaryCV": {"type": "array", "items": {"type": "string"}},
+        "kpi": {"type": "string", "description": "目標値 (CVR 3%以上 等)"},
+        "trafficSource": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "流入経路 (広告/SEO/SNS/メール等)"
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "mustHave": {"type": "array", "items": {"type": "string"}},
+        "mustNotHave": {"type": "array", "items": {"type": "string"}},
+        "competitors": {"type": "array", "items": {"type": "string"}, "description": "URLか会社名"},
+        "references": {"type": "array", "items": {"type": "string"}, "description": "参考にしたいLP URL"},
+        "brandAssets": {"type": "string", "description": "ロゴ・素材の場所"},
+        "regulatoryDomain": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "規制対象領域 (薬機法/景表法対象等)"
+        }
+      }
+    },
+    "rawInputs": {
+      "type": "object",
+      "description": "ユーザーが提供した元データへのポインタ",
+      "properties": {
+        "specFiles": {"type": "array", "items": {"type": "string"}},
+        "businessPlanFiles": {"type": "array", "items": {"type": "string"}},
+        "referenceUrls": {"type": "array", "items": {"type": "string"}},
+        "freeText": {"type": "string"}
+      }
+    }
+  }
+}

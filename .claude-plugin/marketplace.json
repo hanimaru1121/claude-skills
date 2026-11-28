@@ -2,7 +2,10 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "hanimaru-skills",
   "description": "日本語で使える Claude Code の自作スキル集（無料・MIT）",
-  "owner": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
+  "owner": {
+    "name": "hanimaru1121",
+    "url": "https://github.com/hanimaru1121"
+  },
   "plugins": [
     {
       "name": "manga-maker",
@@ -10,7 +13,26 @@
       "description": "目的と画風を選ぶと、脚本→キャラ設定画→コマ割り→作画→縦書きの吹き出し→PDF まで作る漫画づくりスキル",
       "version": "1.0.1",
       "category": "productivity",
-      "tags": ["manga", "comic", "japanese", "image-generation"]
+      "tags": [
+        "manga",
+        "comic",
+        "japanese",
+        "image-generation"
+      ]
+    },
+    {
+      "name": "lp-maker",
+      "source": "./plugins/lp-maker",
+      "description": "事業内容や参考サイトから、戦略・コピー・デザイン・コード・SEO・AI検索対策・法務チェック・公開の手引きまで一気通貫でLPを作る48スキルのセット",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "landing-page",
+        "lp",
+        "seo",
+        "llmo",
+        "japanese"
+      ]
     }
   ]
 }

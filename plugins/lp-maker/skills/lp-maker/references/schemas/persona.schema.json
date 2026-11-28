@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Personas",
+  "type": "object",
+  "required": ["personas"],
+  "properties": {
+    "personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role", "demographics", "psychographics", "jtbd", "buyingStage", "objections"],
+        "properties": {
+          "id": {"type": "string", "description": "primary|secondary|...|tertiary"},
+          "name": {"type": "string", "description": "象徴的なフルネーム"},
+          "role": {"type": "string", "description": "職種・立場"},
+          "demographics": {
+            "type": "object",
+            "properties": {
+              "ageRange": {"type": "string"},
+              "gender": {"type": "string"},
+              "income": {"type": "string"},
+              "location": {"type": "string"},
+              "familyStatus": {"type": "string"}
+            }
+          },
+          "psychographics": {
+            "type": "object",
+            "properties": {
+              "values": {"type": "array", "items": {"type": "string"}},
+              "frustrations": {"type": "array", "items": {"type": "string"}},
+              "aspirations": {"type": "array", "items": {"type": "string"}},
+              "informationSources": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "jtbd": {
+            "type": "object",
+            "description": "Jobs To Be Done",
+            "properties": {
+              "functionalJob": {"type": "string"},
+              "emotionalJob": {"type": "string"},
+              "socialJob": {"type": "string"}
+            }
+          },
+          "buyingStage": {
+            "type": "string",
+            "enum": ["unaware", "problem-aware", "solution-aware", "product-aware", "most-aware"],
+            "description": "Eugene Schwartzの5段階"
+          },
+          "objections": {"type": "array", "items": {"type": "string"}},
+          "triggers": {"type": "array", "items": {"type": "string"}, "description": "購買行動を促すきっかけ"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Value Proposition",
+  "type": "object",
+  "required": ["usp", "valueLadder", "benefitHierarchy"],
+  "properties": {
+    "usp": {"type": "string", "description": "Unique Selling Proposition 一文"},
+    "uvp": {"type": "string", "description": "Unique Value Proposition (より広い)"},
+    "valueLadder": {
+      "type": "array",
+      "description": "Feature → Benefit → Outcome の階層",
+      "items": {
+        "type": "object",
+        "properties": {
+          "feature": {"type": "string"},
+          "benefit": {"type": "string"},
+          "outcome": {"type": "string"}
+        }
+      }
+    },
+    "benefitHierarchy": {
+      "type": "object",
+      "properties": {
+        "primary": {"type": "string"},
+        "secondary": {"type": "array", "items": {"type": "string"}},
+        "tertiary": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "positioning": {
+      "type": "object",
+      "properties": {
+        "category": {"type": "string"},
+        "differentiator": {"type": "string"},
+        "alternativesConsidered": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "elevator": {"type": "string", "description": "30秒ピッチ"}
+  }
+}

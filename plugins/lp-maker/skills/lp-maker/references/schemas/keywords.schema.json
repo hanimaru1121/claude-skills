@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SEO Keywords",
+  "type": "object",
+  "required": ["mainKeyword", "keywordMap"],
+  "properties": {
+    "mainKeyword": {"type": "string"},
+    "keywordMap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["keyword", "intent", "priority"],
+        "properties": {
+          "keyword": {"type": "string"},
+          "intent": {
+            "type": "string",
+            "enum": ["informational", "navigational", "commercial", "transactional"]
+          },
+          "searchVolume": {"type": "string", "description": "推定 (high/medium/low or actual)"},
+          "competition": {"type": "string"},
+          "priority": {"type": "integer", "minimum": 1, "maximum": 5},
+          "targetSection": {"type": "string", "description": "どのセクションで使うか"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "longTail": {"type": "array", "items": {"type": "string"}},
+    "lsiKeywords": {"type": "array", "items": {"type": "string"}, "description": "意味的関連語"},
+    "competitorKeywords": {"type": "array", "items": {"type": "string"}},
+    "searchIntent": {
+      "type": "object",
+      "properties": {
+        "primary": {"type": "string"},
+        "modifiers": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

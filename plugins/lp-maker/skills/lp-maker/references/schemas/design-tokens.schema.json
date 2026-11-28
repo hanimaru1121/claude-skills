@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design Tokens",
+  "description": "Design system tokens. Used by all design and implementation skills.",
+  "type": "object",
+  "required": ["color", "typography", "spacing", "radius"],
+  "properties": {
+    "color": {
+      "type": "object",
+      "required": ["primary", "neutral"],
+      "properties": {
+        "primary": {"$ref": "#/definitions/colorScale"},
+        "secondary": {"$ref": "#/definitions/colorScale"},
+        "accent": {"$ref": "#/definitions/colorScale"},
+        "neutral": {"$ref": "#/definitions/colorScale"},
+        "semantic": {
+          "type": "object",
+          "properties": {
+            "success": {"type": "string"},
+            "warning": {"type": "string"},
+            "danger": {"type": "string"},
+            "info": {"type": "string"}
+          }
+        },
+        "background": {"type": "string"},
+        "text": {"type": "string"},
+        "textMuted": {"type": "string"}
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["fontFamily", "scale"],
+      "properties": {
+        "fontFamily": {
+          "type": "object",
+          "properties": {
+            "heading": {"type": "string"},
+            "body": {"type": "string"},
+            "mono": {"type": "string"}
+          }
+        },
+        "scale": {
+          "type": "object",
+          "description": "rem単位",
+          "properties": {
+            "xs": {"type": "string"},
+            "sm": {"type": "string"},
+            "base": {"type": "string"},
+            "lg": {"type": "string"},
+            "xl": {"type": "string"},
+            "2xl": {"type": "string"},
+            "3xl": {"type": "string"},
+            "4xl": {"type": "string"},
+            "5xl": {"type": "string"},
+            "6xl": {"type": "string"}
+          }
+        },
+        "lineHeight": {"type": "object"},
+        "letterSpacing": {"type": "object"},
+        "fontWeight": {"type": "object"}
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "description": "8pt grid base",
+      "properties": {
+        "0": {"type": "string"},
+        "1": {"type": "string"},
+        "2": {"type": "string"},
+        "3": {"type": "string"},
+        "4": {"type": "string"},
+        "6": {"type": "string"},
+        "8": {"type": "string"},
+        "12": {"type": "string"},
+        "16": {"type": "string"},
+        "24": {"type": "string"},
+        "32": {"type": "string"}
+      }
+    },
+    "radius": {
+      "type": "object",
+      "properties": {
+        "none": {"type": "string"},
+        "sm": {"type": "string"},
+        "md": {"type": "string"},
+        "lg": {"type": "string"},
+        "xl": {"type": "string"},
+        "full": {"type": "string"}
+      }
+    },
+    "shadow": {"type": "object"},
+    "breakpoint": {
+      "type": "object",
+      "properties": {
+        "sm": {"type": "string"},
+        "md": {"type": "string"},
+        "lg": {"type": "string"},
+        "xl": {"type": "string"},
+        "2xl": {"type": "string"}
+      }
+    },
+    "tailwindConfig": {"type": "string", "description": "tailwind.config.jsとして書き出せる形"}
+  },
+  "definitions": {
+    "colorScale": {
+      "type": "object",
+      "properties": {
+        "50": {"type": "string"},
+        "100": {"type": "string"},
+        "200": {"type": "string"},
+        "300": {"type": "string"},
+        "400": {"type": "string"},
+        "500": {"type": "string"},
+        "600": {"type": "string"},
+        "700": {"type": "string"},
+        "800": {"type": "string"},
+        "900": {"type": "string"},
+        "950": {"type": "string"}
+      }
+    }
+  }
+}

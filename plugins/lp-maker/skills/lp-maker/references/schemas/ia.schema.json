@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Information Architecture",
+  "type": "object",
+  "required": ["sections"],
+  "properties": {
+    "sections": {
+      "type": "array",
+      "description": "LPセクションを上から順に",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "purpose", "order"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {
+            "type": "string",
+            "enum": [
+              "header", "hero", "problem", "solution", "benefits", "features",
+              "social-proof", "testimonials", "case-study", "pricing",
+              "faq", "objection-handling", "cta", "footer", "about",
+              "comparison", "process", "guarantee", "urgency", "founder-story",
+              "media-mention", "trust-badges", "logo-cloud", "demo-video"
+            ]
+          },
+          "purpose": {"type": "string", "description": "そのセクションの役割"},
+          "order": {"type": "integer"},
+          "scrollDepth": {"type": "string", "description": "想定スクロール率"},
+          "buyingStageAddressed": {
+            "type": "string",
+            "enum": ["unaware", "problem-aware", "solution-aware", "product-aware", "most-aware"]
+          },
+          "objectionsAddressed": {"type": "array", "items": {"type": "string"}},
+          "ctaPresent": {"type": "boolean"},
+          "ctaType": {"type": "string", "enum": ["primary", "secondary", "soft", "none"]}
+        }
+      }
+    },
+    "scrollNarrative": {"type": "string", "description": "全体のストーリー流れ"},
+    "exitIntent": {"type": "object", "description": "離脱防止策"}
+  }
+}
