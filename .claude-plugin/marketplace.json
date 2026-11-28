@@ -60,6 +60,20 @@
         "testing",
         "japanese"
       ]
+    },
+    {
+      "name": "explainer-video",
+      "source": "./plugins/explainer-video",
+      "description": "ページ・資料・サービスの内容を、ナレーション・字幕・動く図解・しゃべる案内役キャラ付きの解説動画（縦型ショート・話数シリーズ）にする",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "explainer-video",
+        "motion-graphics",
+        "remotion",
+        "tts",
+        "japanese"
+      ]
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "explainer-video",
+  "version": "1.0.0",
+  "description": "ページ・資料・サービスの内容を、ナレーション付きのモーショングラフィックス解説動画（縦型ショート・話数シリーズ・しゃべる案内役キャラ）にする。台本を1文ずつ書くと、声（Gemini TTS の無料枠）・字幕・場面のアニメーションがそろった mp4 を Remotion で書き出す。",
+  "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
+  "homepage": "https://github.com/hanimaru1121/claude-skills",
+  "repository": "https://github.com/hanimaru1121/claude-skills",
+  "license": "MIT",
+  "keywords": ["explainer-video", "motion-graphics", "remotion", "tts", "japanese", "video"]
+}

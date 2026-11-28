@@ -1,0 +1,17 @@
+{
+  "episode": 1,
+  "title": "サンプル",
+  "next": "次の話のタイトル",
+  "model": "gemini-3.8-flash-tts",
+  "mode": "episode",
+  "voice": "Leda",
+  "style": "20代後半の日本人女性。やさしく明るく、発音ははっきり。聞き取りやすい自然なテンポで、はきはき話す。",
+  "lines": [
+    {"id": "01", "scene": "title", "tts": "このサービスの使い方を、1分でご紹介しますね。", "caption": "このサービスの使い方を、1分でご紹介しますね。", "pose": "wave"},
+    {"id": "02", "scene": "steps", "tts": "まずは、フォームから申し込みます。", "caption": "まずは、フォームから申し込みます。", "pose": "present"},
+    {"id": "03", "scene": "steps", "tts": "次に、担当者から連絡があります。", "caption": "次に、担当者から連絡があります。", "pose": "present"},
+    {"id": "04", "scene": "price", "tts": "料金は、月に3000円です。", "caption": "料金は、月¥3,000です。", "pose": "chin"},
+    {"id": "05", "scene": "price", "tts": "最初の1か月は無料で試せますよ。", "caption": "最初の1か月は無料で試せますよ。", "pose": "wink"}
+  ],
+  "outroPose": "bow"
+}
