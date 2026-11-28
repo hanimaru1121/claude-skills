@@ -115,6 +115,20 @@
         "threejs",
         "shader"
       ]
+    },
+    {
+      "name": "video-studio",
+      "source": "./plugins/video-studio",
+      "description": "動画の依頼の入口。目的を見て explainer-video・motion-recipes・short-video-finish のどれで作るかを選び、SNS 向けの仕上げまでつなぐ振り分け役",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "video",
+        "router",
+        "tiktok",
+        "reels",
+        "japanese"
+      ]
     }
   ]
 }
