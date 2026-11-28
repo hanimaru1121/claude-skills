@@ -1,0 +1,10 @@
+{
+  "name": "short-video-finish",
+  "version": "1.0.0",
+  "description": "できあがった動画（画面録画・スマホの撮影・AI や編集ソフトで作ったもの）を、TikTok・Instagram Reels・YouTube Shorts・LINE などで送る用に仕上げる。縦 1080×1920 への書き出し、アプリの表示に隠れない範囲の確認、名前や通知のマスク、字幕の焼き込み、コマを並べた確認画像、投稿用のキャプション下書きまで。投稿は自分で行う。ffmpeg を使う。",
+  "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
+  "homepage": "https://github.com/hanimaru1121/claude-skills",
+  "repository": "https://github.com/hanimaru1121/claude-skills",
+  "license": "MIT",
+  "keywords": ["video", "tiktok", "reels", "shorts", "ffmpeg", "subtitles", "japanese"]
+}

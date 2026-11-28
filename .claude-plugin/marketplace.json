@@ -74,6 +74,20 @@
         "tts",
         "japanese"
       ]
+    },
+    {
+      "name": "short-video-finish",
+      "source": "./plugins/short-video-finish",
+      "description": "できあがった動画を TikTok・Reels・Shorts・LINE 向けに仕上げる。縦 1080×1920 への書き出し・アプリの表示に隠れないかの確認・名前や通知のマスク・字幕・確認用の一覧画像・投稿文の下書きまで（投稿は自分で）",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "video",
+        "tiktok",
+        "reels",
+        "ffmpeg",
+        "japanese"
+      ]
     }
   ]
 }
