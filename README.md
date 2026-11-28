@@ -3,7 +3,7 @@
 日本語で使える [Claude Code](https://code.claude.com/) のスキルを、無料（MIT ライセンス）で公開しています。
 Claude Code の「プラグイン・マーケットプレイス」の形なので、2行の入力で入れられます。
 
-> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes **manga-maker**, which turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4. Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install manga-maker@hanimaru-skills`. macOS only for now. MIT licensed.
+> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes **manga-maker**, which turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4. Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install manga-maker@hanimaru-skills` (to update later: `/plugin marketplace update hanimaru-skills` first, then `/plugin update manga-maker@hanimaru-skills`). macOS only for now. MIT licensed.
 
 ## 入っているスキル
 
@@ -73,6 +73,13 @@ Claude Code の中で：
 ```
 /plugin marketplace add hanimaru1121/claude-skills
 /plugin install manga-maker@hanimaru-skills
+```
+
+### 更新のしかた
+新しい版が出たら、先に一覧を取り直してから更新します（一覧が古いままだと「最新です」と出て止まります）。終わったら Claude Code を再起動してください。
+```
+/plugin marketplace update hanimaru-skills
+/plugin update manga-maker@hanimaru-skills
 ```
 
 ### 使い方の例
