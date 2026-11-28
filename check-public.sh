@@ -14,7 +14,12 @@ if git rev-parse HEAD >/dev/null 2>&1; then gitleaks git . --no-banner --redact 
 echo "== 2. 個人の言葉（$DENY）"
 if [[ -f $DENY ]]; then
   pat=$(grep -v '^#' "$DENY" | grep -v '^$' | paste -sd'|' -)
-  hits=$(echo "$files" | xargs grep -n -i -E "$pat" 2>/dev/null)
+  hits=$(echo "$files" | xargs grep -n -I -i -E "$pat" 2>/dev/null)
+  # 画像などバイナリは、中に埋まった文字列（6文字以上）だけを見る（圧縮データの偶然の一致を拾わない）
+  for b in $(echo "$files" | xargs grep -L -I '' 2>/dev/null); do
+    s=$(strings -n 6 "$b" | grep -i -E "$pat")
+    [[ -n $s ]] && hits+=$'\n'"$b: $s"
+  done
   [[ -n $hits ]] && { echo "$hits"; fail=1; } || echo "0件"
 else
   echo "言葉リストが無い: $DENY"; fail=1
