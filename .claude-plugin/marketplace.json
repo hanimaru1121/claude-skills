@@ -8,7 +8,7 @@
       "name": "manga-maker",
       "source": "./plugins/manga-maker",
       "description": "目的と画風を選ぶと、脚本→キャラ設定画→コマ割り→作画→縦書きの吹き出し→PDF まで作る漫画づくりスキル",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity",
       "tags": ["manga", "comic", "japanese", "image-generation"]
     }

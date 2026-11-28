@@ -20,6 +20,16 @@ DEFAULT_PER_IMAGE = {"p": 1.0, "s": 0.25}  # 実測が溜まるまでの仮値�
 WEEKDAYS = "月火水木金土日"
 
 
+def read_start(rollout):
+    """Codex の記録の最初の行の時刻（生成の開始時刻）。取れなければ None。"""
+    try:
+        with open(rollout, encoding="utf-8") as f:
+            ts = json.loads(f.readline()).get("timestamp", "")
+        return datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def read_limits(rollout):
     snaps = []
     for line in open(rollout, encoding="utf-8"):
@@ -46,12 +56,45 @@ def load_ledger():
     return out
 
 
+GAP = 600  # これより間が空いた生成は別のまとまりとして数える（秒）
+
+
+def start(e):
+    return e.get("t0") or e["ts"]
+
+
+def clusters(entries, key):
+    """時間が重なる・近い生成をひとまとまりにする（同じ枠のリセット時刻の中だけで）。"""
+    out, cur, end, reset = [], [], 0.0, None
+    for e in sorted(entries, key=start):
+        r = round((e.get(key + "_reset") or 0) / 600)
+        if cur and (start(e) > end + GAP or r != reset):
+            out.append(cur)
+            cur = []
+        if not cur:
+            end, reset = e["ts"], r
+        cur.append(e)
+        end = max(end, e["ts"])
+    if cur:
+        out.append(cur)
+    return out
+
+
 def per_image(entries, key):
-    imgs = sum(e["images"] for e in entries)
-    used = sum(max(0.0, e[key + "1"] - e[key + "0"]) for e in entries)
+    """1枚あたりの消費（%）。並列に動いた生成はそれぞれの差分が重なるので、
+    まとまりごとに「最後の値 − 最初の値」を数え、その合計を枚数で割る。"""
+    imgs, used = 0, 0.0
+    for c in clusters(entries, key):
+        imgs += sum(e["images"] for e in c)
+        used += max(0.0, max(e[key + "1"] for e in c) - min(e[key + "0"] for e in c))
     if imgs >= 3 and used > 0:
         return used / imgs
     return DEFAULT_PER_IMAGE[key]
+
+
+def overlapped(entries, this):
+    """今回の生成中に、ほかの生成も動いていたか。"""
+    return any(e["ts"] != this["ts"] and e["ts"] >= start(this) and start(e) <= this["ts"] for e in entries)
 
 
 def fmt_reset(ts):
@@ -82,8 +125,9 @@ def report(entries, this=None):
         f"・週枠 {s:.0f}%使用（リセット {fmt_reset(last.get('s_reset'))}）"
     ]
     if this:
+        both = "（同時に動いたほかの生成の分も含む）" if overlapped(entries, this) else ""
         lines.append(
-            f"今回の消費: {this['images']}枚で 5時間枠 +{this['p1'] - this['p0']:.0f}%・週枠 +{this['s1'] - this['s0']:.0f}%"
+            f"今回の消費: {this['images']}枚で 5時間枠 +{this['p1'] - this['p0']:.0f}%・週枠 +{this['s1'] - this['s0']:.0f}%{both}"
             "／追加費用 0円（ChatGPT プランの枠内）"
         )
     limit_by = "5時間枠" if left_p <= left_s else "週枠"
@@ -104,6 +148,7 @@ def record(rollout, images):
     first, last = snaps[0], snaps[-1]
     e = {
         "ts": time.time(),
+        "t0": read_start(rollout),
         "images": images,
         "p0": first["primary"]["used_percent"],
         "p1": last["primary"]["used_percent"],
