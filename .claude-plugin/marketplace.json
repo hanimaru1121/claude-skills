@@ -101,6 +101,20 @@
         "local-business",
         "japanese"
       ]
+    },
+    {
+      "name": "motion-recipes",
+      "source": "./plugins/motion-recipes",
+      "description": "公開されている作例集から技法を借りて、壁・サイネージ用のループ、ロゴや文字のアニメ、CM風、レシピ解説などのモーション映像を1本の HTML で作り、MP4 にも書き出すスキル（作例集は同梱せず手元に取ってくる）",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "motion-graphics",
+        "animation",
+        "html",
+        "threejs",
+        "shader"
+      ]
     }
   ]
 }

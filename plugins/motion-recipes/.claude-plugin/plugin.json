@@ -1,0 +1,10 @@
+{
+  "name": "motion-recipes",
+  "version": "1.0.0",
+  "description": "コードで描くモーション映像（HTML・Canvas・SVG・GSAP・Three.js・GLSL）を、公開されている作例集から技法を引いて作る。壁・サイネージ用のループ、ロゴや文字のアニメ、CM風、レシピ解説など。1コマずつ撮って MP4 にも書き出せる。",
+  "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
+  "homepage": "https://github.com/hanimaru1121/claude-skills",
+  "repository": "https://github.com/hanimaru1121/claude-skills",
+  "license": "MIT",
+  "keywords": ["motion-graphics", "animation", "html", "threejs", "shader", "gsap", "signage"]
+}
