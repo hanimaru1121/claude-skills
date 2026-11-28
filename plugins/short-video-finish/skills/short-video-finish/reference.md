@@ -16,7 +16,7 @@ $S/export.sh sns 元.mp4 投稿用/元_tiktok.mp4 [--fit pad|blur|crop] [--shrin
 ```
 - 1080×1920、H.264 High、CRF 18・preset slow、yuv420p・tv レンジ・bt709、AAC 192k/48kHz、faststart。
 - fps は元の平均fpsを丸める（24〜60。超えたら60、読めなければ30）。可変fpsも固定fpsにそろう。
-- **色情報は必ず落とす**: 1段目の ffmpeg で `fps → scale=out_range=tv → format=yuv420p` まで処理し、`-f rawvideo` でパイプ → 2段目で H.264 にする。JPEG 連番や画像から作った mp4 には ICC プロファイルが `colr(prof)` として入り、TikTok の Web 版（TikTok Studio）が RangeError で読み込みを止めることがある。この方式なら確実に消える。
+- **色情報は必ず落とす**: 1段目の ffmpeg で `fps → scale=out_range=tv → format=yuv420p` まで処理し、`-f rawvideo` でパイプ → 2段目で H.264 にする。JPEG 連番や画像から作った mp4 には ICC プロファイルが `colr(prof)` として入り、TikTok の Web 版（TikTok Studio）が RangeError で読み込みを止めることがある（作者の手元で起きた事例。TikTok の公式の説明は無い）。この方式なら確実に消える。
 - 音声が無い素材は無音のまま（TikTok などはアプリで音源を足せる）。
 
 **9:16 でない素材の扱い（`--fit`）**
