@@ -1,0 +1,10 @@
+{
+  "name": "lp-parts-scout",
+  "version": "1.0.0",
+  "description": "LP の見た目をプロっぽくするために、パーツ別の実例ギャラリー6つ（雰囲気・ナビ・ヒーロー・料金表・CTA・フッター）をブラウザで回って実例を選び、画像と「どこを真似るか」の設計メモにまとめる。既存 LP を直すときは実装前後の SEO を比べて悪化を防ぎ、頼まれれば見た目の前後比較レポートも作る。",
+  "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
+  "homepage": "https://github.com/hanimaru1121/claude-skills",
+  "repository": "https://github.com/hanimaru1121/claude-skills",
+  "license": "MIT",
+  "keywords": ["landing-page", "lp", "design-reference", "seo", "ui-diff", "japanese"]
+}

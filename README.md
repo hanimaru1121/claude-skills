@@ -3,7 +3,7 @@
 日本語で使える [Claude Code](https://code.claude.com/) のスキルを、無料（MIT ライセンス）で公開しています。
 Claude Code の「プラグイン・マーケットプレイス」の形なので、2行の入力で入れられます。
 
-> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes **manga-maker** and **lp-maker**. **manga-maker** turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4. Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install manga-maker@hanimaru-skills` (to update later: `/plugin marketplace update hanimaru-skills` first, then `/plugin update manga-maker@hanimaru-skills`). manga-maker is macOS only for now. **lp-maker** is a set of 48 skills that builds a landing page from a business description, spec, reference URL or a one-line request: brief → persona & value proposition → strategy & section structure → copy → design tokens & mockup → static HTML/Tailwind or Next.js → performance, SEO, LLMO (AI-search) → analytics → QA, accessibility and a Japanese legal check → deploy guide; each phase can also be called on its own. Install with `/plugin install lp-maker@hanimaru-skills`. No extra services required. MIT licensed.
+> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes **manga-maker**, **lp-maker** and **lp-parts-scout**. **manga-maker** turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4. Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install manga-maker@hanimaru-skills` (to update later: `/plugin marketplace update hanimaru-skills` first, then `/plugin update manga-maker@hanimaru-skills`). manga-maker is macOS only for now. **lp-maker** is a set of 48 skills that builds a landing page from a business description, spec, reference URL or a one-line request: brief → persona & value proposition → strategy & section structure → copy → design tokens & mockup → static HTML/Tailwind or Next.js → performance, SEO, LLMO (AI-search) → analytics → QA, accessibility and a Japanese legal check → deploy guide; each phase can also be called on its own. Install with `/plugin install lp-maker@hanimaru-skills`. No extra services required. **lp-parts-scout** browses six free, no-signup design galleries part by part (overall mood, navbar, hero, pricing, CTA, footer), saves the examples that fit your business and mood as contact sheets, and writes a `design-brief.md` describing exactly what to borrow (layout, proportions, color, type). When redesigning an existing page it snapshots SEO before and after (title, meta, headings, body length, structured data, alt, optional Lighthouse) and fixes regressions; on request it also builds a before/after screenshot report (side-by-side, slider, diff highlight). Needs a browser-control tool (e.g. the Claude desktop app's built-in browser or Claude in Chrome), Python 3 with Pillow, and optionally Playwright / Node.js. Install with `/plugin install lp-parts-scout@hanimaru-skills`. MIT licensed.
 
 ## 入っているスキル
 
@@ -11,6 +11,7 @@ Claude Code の「プラグイン・マーケットプレイス」の形なの�
 |---|---|
 | [manga-maker](plugins/manga-maker/skills/manga-maker/SKILL.md) | 目的と画風を選ぶだけで、脚本 → キャラ設定画 → コマ割り → 作画 → 縦書きの吹き出し → PDF まで作る。動く漫画（縦動画 MP4）にもできる |
 | [lp-maker](plugins/lp-maker/skills/lp-maker/SKILL.md) | 事業内容や参考サイトから、ランディングページ（LP）を戦略 → コピー → デザイン → コード → SEO・AI検索対策 → 計測 → 品質・法務チェック → 公開の手引きまで作る（48スキル） |
+| [lp-parts-scout](plugins/lp-parts-scout/skills/lp-parts-scout/SKILL.md) | LP の見た目をプロっぽくするために、パーツ別の実例ギャラリー6つを回って参考を集め、画像と「どこを真似るか」の設計メモにまとめる。直すときは SEO が落ちていないかを前後で確かめ、頼めば見た目の前後比較レポートも作る |
 
 ## manga-maker
 
@@ -153,11 +154,66 @@ manga-maker と同じです（先に一覧を取り直す → 更新 → Claude 
 - 公開（デプロイ）は手順書と設定ファイルを作るところまでです。実際に公開する操作は自分で行います
 - 作業フォルダ `lp-workspace/` は、Claude Code を開いているフォルダの中に作られます
 
+## lp-parts-scout
+
+### できること
+AI に LP を作らせると、どこかで見たような平凡な見た目になりがちです。**パーツごとに良い実例を見せてから作らせる**と仕上がりが上がります。このスキルは、その実例集めを Claude が代わりにやります。
+
+| 順 | パーツ | 回るギャラリー（どれも会員登録なし・無料） |
+|---|---|---|
+| 1 | 全体の雰囲気 | recent.design |
+| 2 | ナビ | navbar.gallery |
+| 3 | ファーストビュー（ヒーロー） | supahero.io |
+| 4 | 料金表 | pricingpages.design |
+| 5 | 申し込みボタンまわり（CTA） | cta.gallery |
+| 6 | フッター | footer.design |
+
+- **業種と雰囲気に合う実例を選ぶ**：パーツごとに候補を数件にしぼり、画像を手元に保存して、番号つきの一覧画像（`sheet-hero.png` など）にまとめます
+- **「どこを真似るか」を言葉にする**：`design-brief.md` に、レイアウトの構造・大きさの比率・配色・書体・余白を「左に見出し6割、右に写真4割」のような具体的な言葉で書きます。lp-maker や、ほかの実装作業にそのまま渡せます
+- **直すときは SEO を守る**：既存の LP を直すときは、直す前と後で title・meta・見出し・本文の量・構造化データ・画像の alt・（使えれば）Lighthouse の点数を記録して比べます。悪化していれば自分で直し、もともと弱い所は提案だけにします
+- **見た目の前後比較レポート（頼んだときだけ）**：スマホと PC の画面を直す前後で撮って、並べる・スライダー・違いの色付けで見比べられる HTML を作ります。送る用の1ファイル版も作れます
+
+### 前提条件
+- **Claude Code**（v2.1.269 以降を推奨）
+- **ブラウザを操作できるツール**（Claude デスクトップアプリの内蔵ブラウザ、Claude in Chrome など）。ギャラリーを開いて実例を選ぶのに使います
+- **Python 3** と Pillow：`pip3 install pillow`
+- 見た目の前後比較を使うときだけ：Playwright（`pip3 install playwright`。Google Chrome が入っていればそれを使い、無ければ `python3 -m playwright install chromium`）
+- SEO の記録で Lighthouse の点数も取るときだけ：Node.js（`npx` で Lighthouse を動かします）
+- 動作確認は macOS。Windows・Linux でも動く作りにしてありますが、未確認です
+
+### 入れ方
+Claude Code の中で：
+```
+/plugin marketplace add hanimaru1121/claude-skills
+/plugin install lp-parts-scout@hanimaru-skills
+```
+
+### 更新のしかた
+manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+```
+/plugin marketplace update hanimaru-skills
+/plugin update lp-parts-scout@hanimaru-skills
+```
+
+### 使い方の例
+- 「整体院の LP を作り直したい。落ち着いた高級感の方向で、デザインの参考を集めて」
+- 「このLPをもっとプロっぽくしたい。ヒーローと料金表の実例を探して」
+- 「参考サイトを回って、フッターの実例を3つ見せて」
+- 「見た目を直したあとに、前後比較のレポートも作って」
+
+流れ：業種・雰囲気・要るパーツを決める（分かる分は聞かずに決めます）→（既存 LP なら SEO を記録）→ 6つのギャラリーを順に回る → 一覧画像と設計メモを見せる → **OK が出たら実装へ** →（既存 LP なら SEO を前後で比べて、悪化があれば直す）
+
+### 気をつけること
+- 真似るのは**構造と雰囲気だけ**です。実例サイトの文章・ロゴ・写真・イラストは使いません。保存した画像は手元の参考用で、公開物にしないでください
+- 各ギャラリーは参考として数件見るだけにしています（全件の取り込みや定期的な取得はしません）。サイトの作りが変わると実例の取り出しに失敗することがあり、そのときは画面を見て選びます
+- 参考画像と設計メモは、作業中のプロジェクトの `design-refs/<日付>-<名前>/` に、前後比較は `<保存先>/ui-diff/` に保存されます
+
 ## テスト
-`plugins/manga-maker/evals/` と `plugins/lp-maker/evals/` に [plugin eval](https://code.claude.com/docs/en/plugin-evals.md) のケースがあります。
+`plugins/manga-maker/evals/`・`plugins/lp-maker/evals/`・`plugins/lp-parts-scout/evals/` に [plugin eval](https://code.claude.com/docs/en/plugin-evals.md) のケースがあります。
 ```bash
 claude plugin eval ./plugins/manga-maker --ablation none --trust-plugin --no-publish --max-cost-usd 3
 claude plugin eval ./plugins/lp-maker --ablation none --trust-plugin --no-publish --max-cost-usd 3
+claude plugin eval ./plugins/lp-parts-scout --ablation none --trust-plugin --no-publish --max-cost-usd 3
 ```
 
 ## ライセンス

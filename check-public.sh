@@ -33,7 +33,8 @@ hits=$(echo "$files" | xargs grep -n -I -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A
 
 echo "== 4. ネットから取ってきて実行する処理"
 hits=$(echo "$files" | xargs grep -n -I -E '(curl|wget)[^|]*\|[[:space:]]*(ba|z)?sh|urllib\.request|requests\.(get|post)|https?://[^ ]+\.(sh|py)\b|pip3? install|npm i(nstall)? |brew install|eval[[:space:]]*\$\(' 2>/dev/null \
-       | grep -v -E '^(README\.md|PUBLISHING\.md|plugins/[^/]+/skills/[^/]+/SKILL\.md):|scripts/imagegen\.sh:.*(npm i -g @openai/codex|前提)')
+       | grep -v -E '^(README\.md|PUBLISHING\.md|plugins/[^/]+/skills/[^/]+/SKILL\.md):|scripts/imagegen\.sh:.*(npm i -g @openai/codex|前提)' \
+       | grep -v -E '^plugins/lp-parts-scout/skills/lp-parts-scout/scripts/(fetch_refs|seo_check)\.py:[0-9]+:.*urllib\.request|^plugins/lp-parts-scout/skills/lp-parts-scout/scripts/(fetch_refs|ui_diff)\.py:[0-9]+:.*pip install')  # 画像・HTML を取ってくるだけ（実行しない）／足りないときの案内文
 [[ -n $hits ]] && { echo "$hits"; fail=1; } || echo "0件（説明文の中の入れ方の案内は対象外）"
 
 echo "== 5. 大きいファイル・バイナリ"

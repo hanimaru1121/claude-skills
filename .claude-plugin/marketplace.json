@@ -33,6 +33,20 @@
         "llmo",
         "japanese"
       ]
+    },
+    {
+      "name": "lp-parts-scout",
+      "source": "./plugins/lp-parts-scout",
+      "description": "パーツ別の実例ギャラリー6つを回って LP の参考を集め、画像と設計メモにまとめる。直すときは SEO の悪化を前後で確かめ、見た目の前後比較レポートも作れる",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "landing-page",
+        "lp",
+        "design-reference",
+        "seo",
+        "japanese"
+      ]
     }
   ]
 }
