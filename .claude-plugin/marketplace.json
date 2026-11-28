@@ -47,6 +47,19 @@
         "seo",
         "japanese"
       ]
+    },
+    {
+      "name": "ux-check",
+      "source": "./plugins/ux-check",
+      "description": "自作アプリを Claude が「使う人」になりきって実際に操作し、迷った所・お金が黙って変わる操作・はみ出したボタンを重い順の報告書にする UX 検査",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "ux",
+        "usability",
+        "testing",
+        "japanese"
+      ]
     }
   ]
 }

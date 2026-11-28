@@ -1,0 +1,10 @@
+{
+  "name": "ux-check",
+  "version": "1.0.0",
+  "description": "自作のアプリ（Web・iPhone・Mac）を、Claude が「想定した使う人」になりきって実際に操作し、迷った所・危ない所を重い順の報告書にする UX 検査。何も知らない別のエージェントがスクショだけで触る「初見モード」と、データまで確かめる「慣れた人モード」を分けて測り、お金が黙って変わる操作と画面からはみ出したボタンを必ず探す。",
+  "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
+  "homepage": "https://github.com/hanimaru1121/claude-skills",
+  "repository": "https://github.com/hanimaru1121/claude-skills",
+  "license": "MIT",
+  "keywords": ["ux", "usability", "testing", "accessibility", "japanese", "web", "ios"]
+}

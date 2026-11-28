@@ -3,7 +3,7 @@
 日本語で使える [Claude Code](https://code.claude.com/) のスキルを、無料（MIT ライセンス）で公開しています。
 Claude Code の「プラグイン・マーケットプレイス」の形なので、2行の入力で入れられます。
 
-> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes **manga-maker**, **lp-maker** and **lp-parts-scout**. **manga-maker** turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4. Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install manga-maker@hanimaru-skills` (to update later: `/plugin marketplace update hanimaru-skills` first, then `/plugin update manga-maker@hanimaru-skills`). manga-maker is macOS only for now. **lp-maker** is a set of 48 skills that builds a landing page from a business description, spec, reference URL or a one-line request: brief → persona & value proposition → strategy & section structure → copy → design tokens & mockup → static HTML/Tailwind or Next.js → performance, SEO, LLMO (AI-search) → analytics → QA, accessibility and a Japanese legal check → deploy guide; each phase can also be called on its own. Install with `/plugin install lp-maker@hanimaru-skills`. No extra services required. **lp-parts-scout** browses six free, no-signup design galleries part by part (overall mood, navbar, hero, pricing, CTA, footer), saves the examples that fit your business and mood as contact sheets, and writes a `design-brief.md` describing exactly what to borrow (layout, proportions, color, type). When redesigning an existing page it snapshots SEO before and after (title, meta, headings, body length, structured data, alt, optional Lighthouse) and fixes regressions; on request it also builds a before/after screenshot report (side-by-side, slider, diff highlight). Needs a browser-control tool (e.g. the Claude desktop app's built-in browser or Claude in Chrome), Python 3 with Pillow, and optionally Playwright / Node.js. Install with `/plugin install lp-parts-scout@hanimaru-skills`. MIT licensed.
+> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes the skills listed below. **manga-maker** turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4. Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install manga-maker@hanimaru-skills` (to update later: `/plugin marketplace update hanimaru-skills` first, then `/plugin update manga-maker@hanimaru-skills`). manga-maker is macOS only for now. **lp-maker** is a set of 48 skills that builds a landing page from a business description, spec, reference URL or a one-line request: brief → persona & value proposition → strategy & section structure → copy → design tokens & mockup → static HTML/Tailwind or Next.js → performance, SEO, LLMO (AI-search) → analytics → QA, accessibility and a Japanese legal check → deploy guide; each phase can also be called on its own. Install with `/plugin install lp-maker@hanimaru-skills`. No extra services required. **lp-parts-scout** browses six free, no-signup design galleries part by part (overall mood, navbar, hero, pricing, CTA, footer), saves the examples that fit your business and mood as contact sheets, and writes a `design-brief.md` describing exactly what to borrow (layout, proportions, color, type). When redesigning an existing page it snapshots SEO before and after (title, meta, headings, body length, structured data, alt, optional Lighthouse) and fixes regressions; on request it also builds a before/after screenshot report (side-by-side, slider, diff highlight). Needs a browser-control tool (e.g. the Claude desktop app's built-in browser or Claude in Chrome), Python 3 with Pillow, and optionally Playwright / Node.js. Install with `/plugin install lp-parts-scout@hanimaru-skills`. **ux-check** has Claude act as a chosen user (e.g. a 65-year-old who rarely uses apps) and actually operate your own web/iOS/Mac app on a safe, non-production copy: a fresh agent that sees only screenshots measures the first-time experience, then Claude re-runs the tasks with page inspection to find buttons that overflow the screen and actions that silently change prices or delete records, and writes a severity-ranked report. Install with `/plugin install ux-check@hanimaru-skills`. MIT licensed.
 
 ## 入っているスキル
 
@@ -12,6 +12,7 @@ Claude Code の「プラグイン・マーケットプレイス」の形なの�
 | [manga-maker](plugins/manga-maker/skills/manga-maker/SKILL.md) | 目的と画風を選ぶだけで、脚本 → キャラ設定画 → コマ割り → 作画 → 縦書きの吹き出し → PDF まで作る。動く漫画（縦動画 MP4）にもできる |
 | [lp-maker](plugins/lp-maker/skills/lp-maker/SKILL.md) | 事業内容や参考サイトから、ランディングページ（LP）を戦略 → コピー → デザイン → コード → SEO・AI検索対策 → 計測 → 品質・法務チェック → 公開の手引きまで作る（48スキル） |
 | [lp-parts-scout](plugins/lp-parts-scout/skills/lp-parts-scout/SKILL.md) | LP の見た目をプロっぽくするために、パーツ別の実例ギャラリー6つを回って参考を集め、画像と「どこを真似るか」の設計メモにまとめる。直すときは SEO が落ちていないかを前後で確かめ、頼めば見た目の前後比較レポートも作る |
+| [ux-check](plugins/ux-check/skills/ux-check/SKILL.md) | 自作のアプリを Claude が「使う人」になりきって実際に触り、迷った所・危ない所（お金が黙って変わる・ボタンがはみ出して見えない など）を重い順の報告書にする |
 
 ## manga-maker
 
@@ -208,12 +209,56 @@ manga-maker と同じです（先に一覧を取り直す → 更新 → Claude 
 - 各ギャラリーは参考として数件見るだけにしています（全件の取り込みや定期的な取得はしません）。サイトの作りが変わると実例の取り出しに失敗することがあり、そのときは画面を見て選びます
 - 参考画像と設計メモは、作業中のプロジェクトの `design-refs/<日付>-<名前>/` に、前後比較は `<保存先>/ui-diff/` に保存されます
 
+## ux-check
+
+### できること
+「この予約画面、お年寄りでも使える？」のように頼むと、Claude が決めた「使う人」（年齢・機械への慣れ・使う場所）になりきって、自作のアプリを**実際に操作**し、どこで迷うか・何が危ないかを報告書にまとめます。
+
+- **本番に繋がらない複製で試す**：操作の前に、本番のデータベースや決済に繋がる箇所を探し、鍵を外した複製やデモ版で動かします。作れないときは操作に入らず確認します
+- **初見と慣れた人を分けて測る**：何も知らない別のエージェントが、スクショだけを見て課題に挑みます（初めての人がつまずく所）。そのあと Claude が画面の裏側まで調べながら同じ課題をやり直します（毎日使う人にとっての危ない穴）
+- **お金・記録が黙って変わる操作を必ず探す**：値段・数量・取り消し・削除のボタンは全部押してみて、前後の合計やデータを見比べます
+- **画面からはみ出したボタンを見つける**：同梱の JS で、画面の外・入れ物の外・ほかの要素の下に隠れたボタン、小さすぎるボタン、英語だけの札を一覧にします
+- **お手本の画面と比べる**：同じアプリの中で使いやすい画面も同じように測り、押す回数ではなく「何が違うから使いやすいか」を言葉にします
+- つまずきを**重い順の表**にして、「すぐ直せる」と「大きな方向」に分けた直し方の案を出します（コードは直しません）
+
+### 前提条件
+- **Claude Code**（v2.1.269 以降を推奨）。追加の有料サービスや API キーは要りません
+- 画面を操作するツールが要ります：Web アプリならブラウザ操作ツール（Claude デスクトップアプリの内蔵ブラウザ、Claude in Chrome、Playwright の MCP など）、iPhone アプリなら iOS シミュレーターを操作できるツール、Mac アプリなら画面操作（computer use）のツール
+- 「初見モード」は別のエージェントを起動するので、そのぶん時間と利用量がかかります
+
+### 入れ方
+Claude Code の中で：
+```
+/plugin marketplace add hanimaru1121/claude-skills
+/plugin install ux-check@hanimaru-skills
+```
+
+### 更新のしかた
+manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+```
+/plugin marketplace update hanimaru-skills
+/plugin update ux-check@hanimaru-skills
+```
+
+### 使い方の例
+- 「作った予約アプリ、70代の生徒さんでも迷わず予約できるか、実際に触って評価して」
+- 「この会計画面を UX 検査して。使う人は新人のアルバイトで、片手でタブレットを持つ想定」
+- 「初見モードだけでいいから、初めての人がこの申し込みフォームを最後まで終えられるか見て」
+
+流れ：本番に繋がらない複製を用意 → 使う人と課題を決める → 初見モード（別のエージェントがスクショだけで操作）→ 慣れた人モード（Claude が調べながら操作）→ お手本の画面と比べる → 報告書（`docs/ux-check-<画面名>-<日付>.md` とスクショ）
+
+### 気をつけること
+- 操作するのは AI です。画面の文字を全部読めるぶん、本物の初心者より迷いにくいので、**実機・実際の利用者でのテストの代わりにはなりません**
+- 本番に繋がったまま試すことはしません。本番でしか動かないアプリは、「読むだけ・何も保存しない」などの範囲を決めてからにします
+- 評価までのスキルです。直す作業は報告書を見てから別に頼んでください
+
 ## テスト
-`plugins/manga-maker/evals/`・`plugins/lp-maker/evals/`・`plugins/lp-parts-scout/evals/` に [plugin eval](https://code.claude.com/docs/en/plugin-evals.md) のケースがあります。
+`plugins/manga-maker/evals/`・`plugins/lp-maker/evals/`・`plugins/lp-parts-scout/evals/`・`plugins/ux-check/evals/` に [plugin eval](https://code.claude.com/docs/en/plugin-evals.md) のケースがあります。
 ```bash
 claude plugin eval ./plugins/manga-maker --ablation none --trust-plugin --no-publish --max-cost-usd 3
 claude plugin eval ./plugins/lp-maker --ablation none --trust-plugin --no-publish --max-cost-usd 3
 claude plugin eval ./plugins/lp-parts-scout --ablation none --trust-plugin --no-publish --max-cost-usd 3
+claude plugin eval ./plugins/ux-check --ablation none --trust-plugin --no-publish --max-cost-usd 3
 ```
 
 ## ライセンス
