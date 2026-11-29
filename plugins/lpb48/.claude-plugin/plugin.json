@@ -1,0 +1,21 @@
+{
+  "name": "lpb48",
+  "version": "2.0.0",
+  "description": "LPB48（Landing Page Builder 48・旧名 lp-maker）。事業内容・仕様書・参考サイト・ひとことの依頼から、ランディングページ（LP）を作る48スキルのセット。聞き取り→戦略→コピー→デザイン→コーディング→SEO・AI検索対策→計測→法務・品質チェック→公開の手引きまで、工程ごとの専門スキルが共通の作業フォルダでつながる。",
+  "author": {
+    "name": "hanimaru1121",
+    "url": "https://github.com/hanimaru1121"
+  },
+  "homepage": "https://github.com/hanimaru1121/claude-skills",
+  "repository": "https://github.com/hanimaru1121/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "landing-page",
+    "lp",
+    "seo",
+    "llmo",
+    "copywriting",
+    "japanese",
+    "web"
+  ]
+}

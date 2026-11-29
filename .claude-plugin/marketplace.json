@@ -21,10 +21,10 @@
       ]
     },
     {
-      "name": "lp-maker",
-      "source": "./plugins/lp-maker",
-      "description": "事業内容や参考サイトから、戦略・コピー・デザイン・コード・SEO・AI検索対策・法務チェック・公開の手引きまで一気通貫でLPを作る48スキルのセット",
-      "version": "1.0.0",
+      "name": "lpb48",
+      "source": "./plugins/lpb48",
+      "description": "LPB48（旧名 lp-maker）：事業内容や参考サイトから、戦略・コピー・デザイン・コード・SEO・AI検索対策・法務チェック・公開の手引きまで一気通貫でLPを作る48スキルのセット",
+      "version": "2.0.0",
       "category": "productivity",
       "tags": [
         "landing-page",
@@ -38,7 +38,7 @@
       "name": "lp-parts-scout",
       "source": "./plugins/lp-parts-scout",
       "description": "パーツ別の実例ギャラリー6つを回って LP の参考を集め、画像と設計メモにまとめる。直すときは SEO の悪化を前後で確かめ、見た目の前後比較レポートも作れる",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity",
       "tags": [
         "landing-page",

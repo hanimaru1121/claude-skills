@@ -1,6 +1,6 @@
 ---
 name: lp-parts-scout
-description: LP・サイトの見た目を「プロっぽく」するために、パーツ別の実例ギャラリー6つ（recent.design→navbar.gallery→supahero.io→pricingpages.design→cta.gallery→footer.design）をブラウザで順に回り、業種・雰囲気に合う実例を選んで画像を手元に保存し、「どこを真似るか」を言葉にした設計メモ（design-brief.md）を作る。既存 LP を直すときは実装前後の SEO を記録・比較し、悪化したら自動で直す（seo_check.py）。頼まれたときは見た目の前後比較レポート（ui_diff.py）も作る。会員登録・API不要・無料。「LPの参考を集めて」「デザインの参考探して」「プロっぽくしたい」「ヒーロー/料金表/フッターの実例」「参考サイト回って」「/lp-parts-scout」で起動。LP をゼロから一式作る依頼や、デザインについての一般的な質問では起動しない（実装は lp-maker・frontend-design・各プロジェクトの実装作業に渡す）。
+description: LP・サイトの見た目を「プロっぽく」するために、パーツ別の実例ギャラリー6つ（recent.design→navbar.gallery→supahero.io→pricingpages.design→cta.gallery→footer.design）をブラウザで順に回り、業種・雰囲気に合う実例を選んで画像を手元に保存し、「どこを真似るか」を言葉にした設計メモ（design-brief.md）を作る。既存 LP を直すときは実装前後の SEO を記録・比較し、悪化したら自動で直す（seo_check.py）。頼まれたときは見た目の前後比較レポート（ui_diff.py）も作る。会員登録・API不要・無料。「LPの参考を集めて」「デザインの参考探して」「プロっぽくしたい」「ヒーロー/料金表/フッターの実例」「参考サイト回って」「/lp-parts-scout」で起動。LP をゼロから一式作る依頼や、デザインについての一般的な質問では起動しない（実装は lpb48・frontend-design・各プロジェクトの実装作業に渡す）。
 ---
 
 # LP パーツ別の実例集め（6サイト巡回）
@@ -70,7 +70,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/lp-parts-scout/scripts/fetch_refs.py" <候
 
 ### 4. 設計メモを書く
 
-`<保存先>/design-brief.md` に書く。実装する人（Claude 自身や lp-maker）がこれだけ読めば作れる粒度にする。
+`<保存先>/design-brief.md` に書く。実装する人（Claude 自身や lpb48）がこれだけ読めば作れる粒度にする。
 
 ```markdown
 # <LP名> デザイン参考メモ（YYYY-MM-DD）
@@ -94,7 +94,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/lp-parts-scout/scripts/fetch_refs.py" <候
 ### 5. 見せて、実装へ渡す
 
 - `sheet-*.png` と `design-brief.md` をユーザーに見せる（ファイルを表示できる道具があればそれで、無ければパスを伝える）。パーツごとに「これを採用、理由」を1行で添える。
-- **ユーザーの OK が出てから**実装に渡す：既存プロジェクトならそのコードに反映、新規 LP なら lp-maker（`lp-maker:visual-mockup-designer` や `lp-maker:design-system-builder`）や `frontend-design:frontend-design` など、入っている実装向けのスキルに `design-brief.md` と画像のパスを渡す。実装時は該当パーツの PNG を Read で見ながら作る。
+- **ユーザーの OK が出てから**実装に渡す：既存プロジェクトならそのコードに反映、新規 LP なら lpb48（`lpb48:visual-mockup-designer` や `lpb48:design-system-builder`）や `frontend-design:frontend-design` など、入っている実装向けのスキルに `design-brief.md` と画像のパスを渡す。実装時は該当パーツの PNG を Read で見ながら作る。
 - 実装のときに守る：h1 は1つ。検索語の入った見出し・本文は削らない（「余白を広く」は文章を減らす理由にしない）。文字を画像に入れない。title・meta・canonical・構造化データ・alt・hreflang を消さない。URL とアンカーを変えない。大きいヒーロー画像は最適化する（形式・サイズ・width/height 指定・先読み）。
 
 ### 6. SEO の判定（既存 LP を直したとき。完了報告の前に必ず）
@@ -111,8 +111,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/lp-parts-scout/scripts/seo_check.py" diff 
 | 判定 | 動き |
 |---|---|
 | **悪化なし**（終了コード 0） | そのまま完了。「注意」の項目は、意図した変更かどうかを1行ずつ確かめる |
-| **悪化あり**（終了コード 2） | **自動で直す**。見出し・本文・meta などの欠落は自分で戻す。表示速度（LCP・CLS・Performance）の悪化は `lp-maker:lighthouse-fixer`、見出しや meta の組み立て直しは `lp-maker:on-page-seo` を使う（入っていなければ自分で直す）。直したら snap と diff をやり直し、悪化なしになるまで繰り返す。ユーザーの確認は要らない |
-| **もともと弱い**（「もともと弱い」欄に項目がある） | **自動では直さない**。今回の見た目の改善とは別の仕事なので、完了報告に「SEO改善の提案」として項目と効きそうな手段（`lp-maker:on-page-seo`・`lp-maker:schema-markup-generator`・`lp-maker:technical-seo-auditor`・Search Console での確認 など）を書くだけにする |
+| **悪化あり**（終了コード 2） | **自動で直す**。見出し・本文・meta などの欠落は自分で戻す。表示速度（LCP・CLS・Performance）の悪化は `lpb48:lighthouse-fixer`、見出しや meta の組み立て直しは `lpb48:on-page-seo` を使う（入っていなければ自分で直す）。直したら snap と diff をやり直し、悪化なしになるまで繰り返す。ユーザーの確認は要らない |
+| **もともと弱い**（「もともと弱い」欄に項目がある） | **自動では直さない**。今回の見た目の改善とは別の仕事なので、完了報告に「SEO改善の提案」として項目と効きそうな手段（`lpb48:on-page-seo`・`lpb48:schema-markup-generator`・`lpb48:technical-seo-auditor`・Search Console での確認 など）を書くだけにする |
 
 - **見た目の前後比較レポート**（頼まれて手順1.5 で「前」を撮ったときだけ）：
   ```bash
