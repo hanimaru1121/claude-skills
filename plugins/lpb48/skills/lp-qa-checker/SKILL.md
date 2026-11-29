@@ -225,6 +225,10 @@ WHY: not visible to end users, but matters for diff hygiene, ESLint/Prettier, an
 
 Fix all of these directly.
 
+### Step 13b. Visual review on real screenshots
+
+Follow `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/visual-review.md` on the implemented page (`scripts/shoot.py` in the lpb48 skill folder): desktop and mobile, first view and full page. Score the six axes, check the rhythm rules in `layout-patterns.md` and that the page still follows `design-tokens.json` → `direction`. Any axis ≤ 3 is a **major** issue in the report (with the screenshot and the concrete cause, e.g. "pricing, voices and steps are all three equal cards"). Write `09-qa/visual-review.json`. WHY: links, typos and forms can all be perfect on a page nobody wants to read; how it looks is part of quality.
+
 ### Step 14. Write the QA report
 
 Write `lp-workspace/09-qa/qa-report.json`:

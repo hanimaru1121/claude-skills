@@ -67,13 +67,27 @@ WHY a global style block: every per-image prompt inherits this. Twenty separate 
 
 ### Step 3. Enumerate images per section
 
-Walk every section in `ia.json.sections` and list its image needs. Common section→image mapping:
+Walk every section in `ia.json.sections` and list its image needs. Follow `design-tokens.json` → `direction` (its **imagery** line and `sectionPlan`) and the rhythm rules in `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/layout-patterns.md`:
+
+- **A visual in every two consecutive sections** — plan enough images that no text-only stretch is longer than one screen.
+- **Show the core action** — at least one image of the product/service actually being used (the button pressed, the dish served, the treatment happening).
+- **Hero visual dominates** — plan it at the size the hero pattern needs (full-bleed needs 2400px wide and a crop with space for text).
+- **Patterns that need images get them** — S03 zigzag = one per row, S05 steps = one per step, S06 strip = 4–8.
+
+**Where each image comes from, in this order:**
+1. **The user's own photos and logo** (`brief.constraints.brandAssets`, files the user put in the workspace or pointed to). Ask once, early, if none were given: 「使える写真やロゴはありますか？（外観・店内・商品・料理・スタッフ・作業風景など。なければ作るか仮の画像にします）」. Real photos of the real business always beat generated ones.
+2. **Generated**, if an image-generation tool is connected — for scenes, objects, moods and fictional people.
+3. **Placeholder** with the right size and a one-line description of the photo to take — and list them for the user as a shot list.
+
+Never generate a photo that will be presented as a real, identifiable person of the business (founder, staff, customers): those are `customer-supplied`. If generated people appear in scenes, the page must not imply they are real staff or customers.
+
+Common section→image mapping (content guide — the layout comes from the direction):
 
 - **Header** — logo (often already exists in brand assets — if so, REFERENCE it, don't regenerate).
 - **Hero** — 1 key visual (hero image or hero illustration). Often by far the most important asset on the page.
-- **Problem** — 0–3 spot illustrations or icons depicting each pain point.
+- **Problem** — 1 scene photo per pain point (preferred) or spot illustrations in the direction's style.
 - **Solution** — 1 explanatory diagram or product mockup.
-- **Benefits** — 1 icon per benefit (typically 3–4 icons). Style as a coherent icon set.
+- **Benefits** — a visual per benefit or per tile (photo, UI fragment, number); icons only if the direction calls for them.
 - **Features** — 1 product screenshot or feature illustration per feature row.
 - **Social Proof / Testimonials** — 1 avatar per testimonial (real customer photo preferred; AI-generated avatars only if real photos unavailable AND the testimonial is presented as anonymized).
 - **Logo Cloud** — N customer/press logos (NEVER generated — must be real and authorized).

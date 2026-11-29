@@ -48,6 +48,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/schemas/brief.schema.json` �
 - `target` (primaryPersona) + optional demographics/painPoints/goals
 - `goal` (primaryCV, kpi) + optional secondaryCV/trafficSource
 - `constraints` (no top-level required fields, but mustHave/mustNotHave/competitors/references/brandAssets/regulatoryDomain are all important downstream)
+- `constraints.brandAssets` — ask whether the user has photos and a logo they can use (exterior, interior, products, food, staff, work in progress) and where they are. WHY: real photos are the single biggest lever on how good the page looks; knowing early lets `image-asset-planner` build around them instead of generic images.
 
 WHY rereading the schema each run: the schema is the contract every downstream skill validates against. If you skip a required field, downstream skills will fail or guess wrong.
 
@@ -87,6 +88,8 @@ WHY this gap analysis matters: asking 20 questions at once exhausts the user. As
 ### Step 5. Ask only the gaps — in small batches
 
 Use AskUserQuestion to fill gaps. RULES:
+- **Always show the draft brief first, in the same message as the questions** — the Step 6 summary format, with what you already know and your proposed defaults marked (e.g. ★ = assumed, change if wrong). Never send a bare list of questions. WHY: the user should see what you understood before answering; it also turns many questions into "OK or correct the ★ lines".
+- If the user said the conditions are settled (「条件はこれで決まり」 etc.), fill the remaining gaps with stated defaults (★) and ask only what cannot be guessed (usually photos/logo), in one batch.
 - Ask 1–4 questions per batch, never 10+. WHY: human working memory is limited; long forms cause skipping.
 - Lead with the most consequential missing field (usually `business.uniqueValue` or `goal.primaryCV`). WHY: these reshape downstream decisions the most.
 - For each question, provide 3–5 sensible options as buttons so the user can answer in one tap when applicable. Always include a free-text option.

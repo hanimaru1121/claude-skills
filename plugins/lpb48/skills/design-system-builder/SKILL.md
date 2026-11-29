@@ -1,7 +1,7 @@
 ---
 name: design-system-builder
 description: >
-  This skill should be used when the user wants to generate the visual design system (colors, typography, spacing, radii, shadows, breakpoints, Tailwind config) for a landing page based on the brand tone captured in the brief. Triggers include "デザインシステム", "design system", "カラーパレット", "color palette", "デザイントークン", "design tokens", "ブランドカラー決めて", "フォント選定", "Tailwind config作って", or when the orchestrator (`lpb48`) reaches Tier 3 Step 1. It reads `00-brief.json` (brand tone, industry, language) and `01-analysis/reference-clone.json` (if present) and writes `03-design/design-tokens.json` conforming to `design-tokens.schema.json`. Make sure to use this skill BEFORE `visual-mockup-designer`, `wireframe-generator` styling decisions, `image-asset-planner`, and any `lp-coder-*` skill — they all consume design tokens. Without it, downstream skills will invent inconsistent palettes per section, which destroys brand coherence.
+  This skill should be used when the user wants to generate the visual design system (colors, typography, spacing, radii, shadows, breakpoints, Tailwind config) for a landing page based on the brand tone captured in the brief. Triggers include "デザインシステム", "design system", "カラーパレット", "color palette", "デザイントークン", "design tokens", "ブランドカラー決めて", "フォント選定", "Tailwind config作って", or when the orchestrator (`lpb48`) reaches Tier 3 Step 1. It first proposes 3 clearly different design directions (from `references/design-directions.md`) and records the user's choice with a section-by-section layout plan, then builds the tokens. It reads `00-brief.json` (brand tone, industry, language) and `01-analysis/reference-clone.json` (if present) and writes `03-design/design-tokens.json` conforming to `design-tokens.schema.json`. Make sure to use this skill BEFORE `visual-mockup-designer`, `wireframe-generator` styling decisions, `image-asset-planner`, and any `lp-coder-*` skill — they all consume design tokens. Without it, downstream skills will invent inconsistent palettes per section, which destroys brand coherence.
 ---
 
 # design-system-builder
@@ -45,6 +45,33 @@ If `00-brief.json` is missing, halt:
 Read `00-brief.json`. If absent, halt as above. Read `reference-clone.json` and `value-prop.json` if present. Read `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/schemas/design-tokens.schema.json` — this is the contract every field must match.
 
 WHY rereading the schema each run: the schema enumerates exact required keys (`color.primary`, `color.neutral`, `typography.fontFamily`, `typography.scale`, `spacing`, `radius`). Missing a required key fails downstream skills silently.
+
+### Step 1b. Choose a design direction — before any color or font
+
+Read `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/design-directions.md` and `layout-patterns.md` in the same folder. Score the 12 directions against the brief (industry, `brand.tone`, price point, available photos, persona, reference sites) as described there, and pick the **top 3 that look clearly different from each other**.
+
+Present them to the user and let them choose (or mix: "D02 but with D04's full-bleed photos"). For each: name, one-line feel, why it fits, what the hero will look like, its signature. If you can render pages (see `visual-review.md` §1), build a tiny hero-only HTML for each of the three, screenshot them, and show the three images side by side — a picture decides faster than a description. When running under the orchestrator, this choice is part of checkpoint 3 (design) and must not be skipped; when the user already named a style or gave a strong reference, still show it as one of the three so they can confirm.
+
+WHY: without a direction, every LP collapses into the same template — two-column hero, rows of three white cards, pale background. The direction is what makes this page look like *this* business.
+
+Record the choice in the output under `direction`:
+```json
+"direction": {
+  "id": "D02",
+  "name": "Deadpan corporate",
+  "mix": "full-bleed photos from D04",
+  "heroPattern": "H2",
+  "sectionPlan": { "problem": "S03", "solution": "S07", "how": "S05", "proof": "S04", "voices": "S09", "pricing": "S11", "faq": "S14" },
+  "signature": "footnote marks and a seal-like badge",
+  "imagery": "polished stock-photo realism, straight faces, navy/gold grade",
+  "avoid": ["rounded pastel cards", "emoji"]
+}
+```
+Map every IA section id to a pattern id, then check the rhythm rules in `layout-patterns.md` (no pattern more than twice, S01 at most once, a visual every two sections, the core action shown). Fix the plan before moving on.
+
+If the `lp-parts-scout` plugin is installed and the user wants extra polish, offer to run it now with the chosen direction; its `design-brief.md` then overrides this plan for the parts it covers.
+
+All later steps (palette, type, radius, shadow) follow the direction's **type** and **color** lines first, then the tone rules below.
 
 ### Step 2. Lock the brand color anchor
 
@@ -195,6 +222,7 @@ Show the user a concise summary:
 【スペーシング】8ptグリッド
 【角丸】sm 4px / md 8px / lg 12px
 【コントラスト】本文 7.2:1 ✓ / CTA 5.8:1 ✓ (WCAG AA達成)
+【デザインの方向】D02 大真面目な企業広告（ヒーロー H2・各セクションの型は direction.sectionPlan）
 ファイル: lp-workspace/03-design/design-tokens.json
 
 次のステップ: wireframe-generator → visual-mockup-designer
@@ -214,6 +242,7 @@ The JSON MUST include `color.primary` (full 50–950 scale), `color.neutral` (fu
 
 Before declaring done:
 - [ ] File parses as valid JSON and validates against `design-tokens.schema.json`
+- [ ] `direction` is present: chosen by the user from 3 clearly different candidates, with `heroPattern` and a `sectionPlan` covering every IA section that passes the rhythm rules
 - [ ] Every color scale that exists has all 11 stops (`50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950`)
 - [ ] Body text vs background contrast ≥ 4.5:1 (computed, not assumed)
 - [ ] Heading vs background contrast ≥ 3:1
@@ -229,6 +258,9 @@ Before declaring done:
 If any check fails, do NOT report success — fix it.
 
 ## References
+
+- `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/design-directions.md` — the 12 directions and how to score them
+- `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/layout-patterns.md` — hero/section pattern ids and rhythm rules
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/schemas/design-tokens.schema.json` — the contract
 - `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/workspace-schema.md` — backup and reporting conventions

@@ -44,7 +44,7 @@ If `ia.json` or `copy.json` is missing, halt:
 
 ### Step 1. Validate upstream and read inputs
 
-Confirm both required files exist. Read them. Read `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/lp-section-patterns.md` to recall conventional layouts per section type (e.g. Hero is usually image-right/copy-left on desktop; Features is usually 3-column grid; Testimonials is usually 2–3 column cards; FAQ is usually accordion column).
+Confirm both required files exist. Read them. Read `03-design/design-tokens.json` → `direction` (if `design-system-builder` has run) and `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/layout-patterns.md`: the hero uses `direction.heroPattern` and each section the pattern in `direction.sectionPlan`. The per-section notes below are the conventional fallback only when no direction exists — and they are exactly the generic layout the direction is meant to avoid, so prefer the plan. Keep the rhythm rules (no pattern more than twice, three equal cards at most once, a visual every two sections).
 
 ### Step 2. Decide canvas geometry
 

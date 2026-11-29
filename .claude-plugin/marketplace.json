@@ -24,7 +24,7 @@
       "name": "lpb48",
       "source": "./plugins/lpb48",
       "description": "LPB48（旧名 lp-maker）：事業内容や参考サイトから、戦略・コピー・デザイン・コード・SEO・AI検索対策・法務チェック・公開の手引きまで一気通貫でLPを作る48スキルのセット",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "productivity",
       "tags": [
         "landing-page",

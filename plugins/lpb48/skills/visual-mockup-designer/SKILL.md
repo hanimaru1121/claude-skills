@@ -66,7 +66,13 @@ Build a single `<html>` document with:
 
 WHY one file: the user can email/airdrop/share it as a single attachment, open it offline (except font/CDN load), drag-drop into Figma's HTML importer, or hand it to a developer as a reference. Multiple files force a build/serve step that derails the review.
 
-### Step 3. Render sections in IA order
+### Step 3. Render sections in IA order — layout comes from the direction
+
+Read `design-tokens.json` → `direction` (chosen in `design-system-builder`) and `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/layout-patterns.md`. The **hero uses `direction.heroPattern`** and **each section uses the pattern in `direction.sectionPlan`**. The per-type notes below say what content each section needs; they are NOT the layout. If `direction` is missing, stop and run the direction step of `design-system-builder` first. WHY: the default card-grid layouts below are exactly what makes AI-built pages look alike; the direction is what makes this one distinct.
+
+Make the direction's **signature** visible at least three times on the page, and honor its **avoid** list.
+
+Use real images wherever they exist (`image-spec.json` paths, user-supplied photos in the workspace). Placeholders must have the planned size AND a one-line description of the intended photo, so the composition can be judged.
 
 Iterate `ia.json.sections` in `order`. For each:
 
@@ -78,17 +84,17 @@ Per section type, render with real copy from `copy.json[id]`:
 
 **Header** — `<header class="sticky top-0 z-40 bg-white/80 backdrop-blur">` with logo wordmark (use brand name as text if no logo), nav links (desktop only — hidden behind hamburger on mobile via Tailwind responsive classes), primary CTA pinned right.
 
-**Hero** — Two-column grid on `md:`+, single column on mobile. Left: `<h1 class="text-4xl md:text-6xl font-bold leading-tight">{copy.hero.headline}</h1>` then subhead `<p class="text-lg md:text-xl text-neutral-600 mt-4">{copy.hero.subhead}</p>` then primary CTA button + secondary CTA link, then trust strip (3–4 logo placeholders or stat row). Right: image placeholder using `image-spec.json` dimensions if available, else 16:9 ratio. WHY: the H1 is the single most consequential element on the page; render it as tall, bold, leading-tight text per typographic best practice.
+**Hero** — Layout per `direction.heroPattern` (H1 split gives the visual ≥ 55% width; H2 full-bleed; H3 giant type; H4 statement + wide visual; H5 device; H6 collage). Content: `<h1 class="text-4xl md:text-6xl font-bold leading-tight">{copy.hero.headline}</h1>` then subhead `<p class="text-lg md:text-xl text-neutral-600 mt-4">{copy.hero.subhead}</p>` then primary CTA button + secondary CTA link, then trust strip (3–4 logo placeholders or stat row). The hero visual must dominate the first view and appear in the first screen on mobile. WHY: the H1 is the single most consequential element on the page; render it as tall, bold, leading-tight text per typographic best practice.
 
-**Problem / Pain** — Centered headline, then a 3-column grid (`grid grid-cols-1 md:grid-cols-3 gap-8`) of pain-point cards. Each card: icon placeholder (use a Tailwind-styled SVG checkmark, X, or alert in `text-primary-500`), heading, 2-line body.
+**Problem / Pain** — Headline + 2–4 pain points. Prefer showing the situation (a photo per scene, S03 zigzag or S06 strip) over icons in cards.
 
 **Solution** — Two-column block. Copy-left with headline + body. Diagram-right or product image-right.
 
-**Benefits** — 3-column grid of icon + headline + body. Icons use `text-primary-500` for tint.
+**Benefits** — Headline + body per benefit, laid out per the section plan (bento S02, zigzag S03 or big numbers S04 are usually stronger than icon cards).
 
 **Features** — Alternating image-left/right rows for top-level features (use IA enumeration); or a 2x2 grid for compact feature cards.
 
-**Social Proof / Testimonials** — 3-column grid of testimonial cards. Each card: `bg-white shadow-md rounded-lg p-6`, avatar circle (initials inside if no image), name, role, quote with leading quotation mark styling.
+**Social Proof / Testimonials** — Usually S09: one large featured quote plus up to two small ones. Name, role, quote. Faces only from real, consented photos; otherwise no face (initials, a scene photo, or nothing).
 
 **Logo Cloud** — `flex flex-wrap items-center justify-center gap-8 grayscale opacity-70`. Use text wordmarks as placeholders for logos. WHY: real logo placement requires permission; grayscale + placeholder communicates intent without overpromising.
 
@@ -152,6 +158,10 @@ Even in a mockup, model the right structure so downstream code starts correct:
 - Write the single HTML file. Target under 200KB minified-equivalent.
 - Verify the file opens by inspecting its structure (well-formed tags, no unclosed elements).
 
+### Step 7b. Visual review before showing anyone
+
+Follow `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/visual-review.md`: screenshot the mockup at desktop and mobile widths (`scripts/shoot.py` in the lpb48 skill folder), look at the images, score the six axes, and fix and re-shoot until every axis is ≥ 4 (max two rounds). Save `03-design/visual-review.json`. WHY: the user should never be the first one to notice that the page looks generic.
+
 ### Step 8. Report back
 
 Show the user:
@@ -159,6 +169,8 @@ Show the user:
 ```
 モックアップを生成しました：
 ファイル: lp-workspace/03-design/mockup.html
+デザインの方向: D02 大真面目な企業広告（ヒーロー H2）
+見た目の検品: 第一印象 5 / 方向 4 / リズム 4 / 画像 4 / 文字 5 / スマホ 4（スクリーンショット: 03-design/shots/）
 セクション数: [N]
 適用トークン: design-tokens.json から色・タイポ・余白を全反映
 画像: プレースホルダー（image-asset-generator が後で実画像に置換）
@@ -186,6 +198,8 @@ A single, self-contained HTML file that:
 
 Before declaring done:
 - [ ] File is valid HTML (parses, no unclosed tags)
+- [ ] Hero and every section follow `direction.heroPattern` / `direction.sectionPlan`; the rhythm rules in `layout-patterns.md` hold (no pattern more than twice, three-equal-cards at most once, a visual every two sections, the core action shown)
+- [ ] Visual review done on real screenshots, all six axes ≥ 4 (or the weak axis is reported honestly), `03-design/visual-review.json` written
 - [ ] Single `<h1>` in Hero; subsequent sections use `<h2>` headings; no heading-level skips
 - [ ] Every `ia.json.sections` entry rendered as a `<section id="...">`, in IA `order`
 - [ ] Real copy from `copy.json` populated (no lorem ipsum, no `{placeholder}` strings)
@@ -208,7 +222,9 @@ If any check fails, do NOT report success — fix it.
 - `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/schemas/design-tokens.schema.json` — token contract consumed here
 - `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/schemas/ia.schema.json` — section enums
 - `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/schemas/copy.schema.json` — copy structure
-- `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/lp-section-patterns.md` — section layout conventions
+- `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/lp-section-patterns.md` — what each section type must contain
+- `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/layout-patterns.md` — hero/section layout patterns and rhythm rules
+- `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/visual-review.md` — the screenshot review
 - `${CLAUDE_PLUGIN_ROOT}/skills/lpb48/references/workspace-schema.md` — backup and reporting rules
 - `skills/design-system-builder/SKILL.md` — upstream; produces tokens
 - `skills/wireframe-generator/SKILL.md` — upstream sibling; structural decisions to honor

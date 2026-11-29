@@ -123,13 +123,15 @@ Show the user the proposed section structure (IA) before generating full copy. T
 
 ### Step 5. Design
 
-1. `design-system-builder` — colors, type, spacing tokens
-2. `wireframe-generator` — structural wireframes
-3. `visual-mockup-designer` — high-fidelity mockup
-4. `image-asset-planner` — what images are needed
+1. `design-system-builder` — **first proposes 3 clearly different design directions** (`references/design-directions.md`) and lets the user choose, then builds colors, type and spacing tokens around it, with a layout pattern for every section
+2. `image-asset-planner` — what images are needed and where they come from (the user's own photos first, then generated if a tool is connected, then placeholders with a shot list)
+3. `wireframe-generator` — structural wireframes following the direction's section plan
+4. `visual-mockup-designer` — high-fidelity mockup, using real/generated images where available, then a **screenshot-based visual review** (`references/visual-review.md`) with every axis ≥ 4 before it is shown
 5. `ui-microinteraction-designer` — animation specs
 
-Show the mockup to the user for sign-off before coding.
+Show the mockup to the user for sign-off before coding — with the chosen direction, the screenshots and the visual-review scores. If `lp-parts-scout` is installed and the user wants more polish, it can collect real-world examples per part after the direction is chosen.
+
+WHY this order: the direction decides the layouts and the kind of images; images planned before the mockup let the mockup be judged with real pictures instead of grey boxes.
 
 ### Step 6. Implementation
 
@@ -182,7 +184,7 @@ If any QA skill reports critical issues, fix them and re-run before deploy.
 Ask the user — don't decide silently — at these checkpoints:
 1. **After intake** — show the brief, get sign-off
 2. **After IA** — show the section structure, get sign-off
-3. **After mockup** — show the visual design, get sign-off
+3. **Design** — show the 3 design directions and get a choice; then show the mockup (with screenshots and visual-review scores) and get sign-off
 4. **Before deploy** — final review
 
 For everything else, make a sensible default and tell the user what you chose. Do not stop the pipeline for low-stakes decisions.
@@ -214,6 +216,7 @@ Before declaring the LP complete, verify:
 - [ ] `00-brief.json` validates against `brief.schema.json`
 - [ ] All sections in IA have corresponding copy
 - [ ] Design tokens are referenced by code (no hardcoded colors/sizes)
+- [ ] The implemented page follows the chosen direction and passed the visual review on real screenshots (`09-qa/visual-review.json`, all axes ≥ 4 or weaknesses reported)
 - [ ] Lighthouse mobile score ≥ 90 across all four categories
 - [ ] All forms work and have validation
 - [ ] No console errors in any browser
@@ -227,5 +230,8 @@ If any gate fails, return to the relevant skill and re-run.
 
 - `references/workspace-schema.md` — full file structure
 - `references/copywriting-frameworks.md` — copy frameworks dictionary
-- `references/lp-section-patterns.md` — section design patterns
+- `references/lp-section-patterns.md` — what each section must contain
+- `references/design-directions.md` — the 12 design directions and how to choose
+- `references/layout-patterns.md` — hero/section layout patterns and rhythm rules
+- `references/visual-review.md` — screenshot-based visual review (`scripts/shoot.py`)
 - `references/schemas/*.json` — JSON Schemas for every workspace artifact

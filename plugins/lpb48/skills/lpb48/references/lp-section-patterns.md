@@ -1,5 +1,7 @@
 # LP Section Patterns Reference
 
+> These notes describe what each section must **contain** and the conventional layout. The layout actually used comes from the chosen design direction (`design-directions.md`) and the patterns and rhythm rules in `layout-patterns.md`. Conventional layouts repeated section after section are what make AI-built pages look alike.
+
 LPセクション設計の知識ベース。`lp-information-architect`, `wireframe-generator`, `lp-coder-*` 系スキルが参照する。
 
 ## セクション辞書
