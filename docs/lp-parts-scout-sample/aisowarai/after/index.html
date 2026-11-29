@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社アイソワライ｜愛想笑いスタッフ派遣（架空）</title>
+<meta name="description" content="上司のつまらない冗談に、ちょうどいい間で笑うスタッフを派遣します。会議・飲み会・朝礼に対応。※架空のサービスです。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2EDE3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 参考: spring-summer（生成り×朱の文字だけ）／hungry-tiger（ピルのナビ）／Red Antler（幅いっぱいの極太見出し）／Deacon（料金）／northeasttomato（CTA パネル）／chaosmos（フッター） */
+:root{--base:#F2EDE3;--red:#FF4A1C;--ink:#141414;--yellow:#FFD23F;--sky:#8FD3FF;--green:#2FB67C;--pink:#FF9EC4;
+--disp:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;--sans:'Noto Sans JP',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:900;margin:0;line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.04em;text-decoration:none;background:transparent;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:var(--base)}
+.pill.solid{background:var(--red);border-color:var(--red);color:#fff}
+.pill.solid:hover{background:var(--ink);border-color:var(--ink)}
+.notice{background:var(--ink);color:var(--base);text-align:center;font-size:12px;padding:7px 12px;letter-spacing:.06em}
+
+/* nav — hungry-tiger */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 40px;border-bottom:2px dotted var(--ink)}
+.nav .l,.nav .r{display:flex;gap:8px}.nav .r{justify-content:flex-end}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:22px;text-decoration:none;letter-spacing:.02em}
+.smile{display:inline-block;flex:none}
+
+/* hero — Red Antler */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px}
+.hero .big-smile{position:absolute;right:-6vw;top:-4vw;width:62vw;max-width:880px;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero .tag{font-weight:700;font-size:14px;letter-spacing:.08em;margin-bottom:22px;display:flex;gap:10px;align-items:center}
+.hero .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(52px,9.4vw,150px);line-height:1.04;letter-spacing:-.05em;max-width:9.5em}
+.hero h1 .r{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .04em}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:44px;flex-wrap:wrap}
+.hero-foot p{font-size:20px;font-weight:700;max-width:22em;line-height:1.6}
+.cta-big{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:999px;padding:20px 34px;transition:background .2s}
+.cta-big:hover{background:#333}
+.cta-big span{font-size:22px}
+
+/* service — spring-summer */
+.sec{padding:110px 0;border-top:2px dotted var(--ink)}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.1em;margin-bottom:28px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.sec h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:56px}
+.lead-red{color:var(--red);font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.4vw,32px);line-height:1.45;max-width:30em}
+.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:end}
+.huge{font-family:var(--disp);font-weight:900;color:var(--red);font-size:clamp(130px,22vw,330px);line-height:.82;letter-spacing:-.06em;white-space:nowrap}
+.huge small{font-size:.32em;letter-spacing:0;margin-left:.06em}
+.huge-cap{font-weight:700;margin-top:18px;font-size:15px}
+.feat ul{list-style:none;margin:0;padding:0}
+.feat li{border-top:2px dotted var(--ink);padding:22px 0}
+.feat li:last-child{border-bottom:2px dotted var(--ink)}
+.feat h3{font-size:26px;margin-bottom:6px}
+.feat li p{font-size:15px}
+
+/* flow */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+.step{padding:0 32px 0 0}
+.step+.step{padding-left:32px;border-left:2px dotted var(--ink)}
+.step .n{font-family:var(--disp);font-weight:900;font-size:120px;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--red);letter-spacing:-.05em}
+.step h3{font-size:28px;margin:18px 0 10px}
+
+/* price — Deacon */
+.price-sec{background:#fff}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:920px}
+.plan{border:2px solid var(--ink);border-radius:28px;padding:38px 36px;position:relative;background:var(--base)}
+.plan.pop{background:var(--ink);color:var(--base)}
+.plan .tab{position:absolute;top:-16px;left:32px;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 14px}
+.plan h3{font-size:24px}
+.plan .amt{font-family:var(--disp);font-weight:900;font-size:76px;line-height:1;letter-spacing:-.04em;margin:22px 0 4px}
+.plan .amt small{font-size:20px;letter-spacing:0;margin-left:4px}
+.plan .per{font-size:14px;opacity:.75}
+.plan ul{list-style:none;padding:0;margin:24px 0 0;border-top:2px dotted currentColor}
+.plan li{padding:12px 0 0;font-size:15px}
+.plan li::before{content:"● ";color:var(--red)}
+.corp{max-width:920px;margin-top:24px;border:2px solid var(--ink);border-radius:999px;padding:20px 22px 20px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.corp h3{font-size:24px;display:inline;margin-right:14px}.corp p{display:inline}
+
+/* voice */
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.voice{border-radius:28px;padding:44px 40px;background:var(--yellow)}
+.voice:nth-child(2){background:var(--sky)}
+.voice q{quotes:none;display:block;font-family:var(--disp);font-weight:900;font-size:clamp(24px,2.4vw,34px);line-height:1.4}
+.voice p{margin-top:18px;font-weight:700;font-size:14px}
+
+/* faq */
+.qa{max-width:960px;border-bottom:2px dotted var(--ink)}
+.qa h3{font-size:clamp(22px,2.2vw,30px);padding:26px 0 8px;border-top:2px dotted var(--ink)}
+.qa h3 span{color:var(--red)}
+.qa p{padding:0 0 26px;font-size:16px}
+
+/* contact — northeasttomato */
+.contact{padding:40px 40px 110px}
+.panel{background:var(--red);color:#fff;border-radius:40px;padding:110px 40px;text-align:center;max-width:1240px;margin:0 auto}
+.panel .eyebrow{justify-content:center;color:#fff}.panel .eyebrow::before{background:#fff}
+.panel h2{font-size:clamp(40px,6.4vw,96px);letter-spacing:-.05em;margin-bottom:22px}
+.panel p{font-weight:700;font-size:17px}
+.form{display:flex;gap:10px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.form input{border:0;border-radius:999px;padding:17px 24px;font-size:16px;width:min(380px,100%);font-family:var(--sans)}
+.form button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:15px 30px;font-weight:700;font-size:16px;cursor:pointer;font-family:var(--sans)}
+.form button:hover{background:#fff;color:var(--red)}
+.form-note{font-size:12px!important;font-weight:400!important;opacity:.85;margin-top:14px}
+
+/* footer — chaosmos */
+footer{background:var(--yellow);overflow:hidden;padding:64px 0 0}
+.foot-name{font-family:var(--disp);font-weight:900;font-size:clamp(60px,11.5vw,176px);line-height:1;letter-spacing:-.05em}
+.foot-row{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:22px;font-size:13px;font-weight:700}
+.foot-row a{text-decoration:none}.foot-row a:hover{text-decoration:underline}
+.foot-fic{margin-top:14px;font-size:12px}
+.faces{display:flex;flex-wrap:wrap;gap:6px;margin-top:56px;padding:0 6px 6px;justify-content:center}
+.faces svg{width:clamp(44px,5.2vw,78px);height:auto}
+
+@media (max-width:860px){
+  .wrap{padding:0 22px}
+  .nav{padding:14px 22px;grid-template-columns:auto 1fr}.nav .l{display:none}
+  .nav .r .pill:not(.solid){display:none}
+  .hero{padding:36px 0 48px}
+  .hero .big-smile{width:62vw;right:-26vw;top:auto;bottom:-14vw}
+  .notice{font-size:10.5px;letter-spacing:0}
+  .hero-foot p{font-size:17px}
+  .sec{padding:76px 0}
+  .feat{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:24px 0;border-left:0;border-top:2px dotted var(--ink)}
+  .step .n{font-size:84px}
+  .plans,.voices{grid-template-columns:1fr}
+  .corp{border-radius:28px;flex-direction:column;align-items:flex-start;padding:24px}
+  .contact{padding:20px 14px 76px}
+  .panel{padding:72px 22px;border-radius:28px}
+}
+</style>
+</head>
+<body>
+<p class="notice">※これは架空のサービスです。実在の会社・人物とは関係ありません。</p>
+<header class="nav">
+  <nav class="l" aria-label="ページ内メニュー"><a class="pill" href="#service">サービス</a><a class="pill" href="#price">料金</a><a class="pill" href="#faq">よくある質問</a></nav>
+  <a href="#" class="logo" aria-label="アイソワライ トップへ"><svg class="smile" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FF4A1C"/><circle cx="14" cy="16" r="2.6" fill="#141414"/><circle cx="26" cy="16" r="2.6" fill="#141414"/><path d="M11 23 Q20 32 29 23" stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"/></svg>アイソワライ</a>
+  <div class="r"><a class="pill" href="#price">料金</a><a class="pill solid" href="#contact">相談する</a></div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <svg class="big-smile" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="#FF4A1C"/><ellipse cx="140" cy="160" rx="18" ry="26" fill="#141414"/><ellipse cx="260" cy="160" rx="18" ry="26" fill="#141414"/><path d="M100 240 Q200 340 300 240" stroke="#141414" stroke-width="22" fill="none" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <p class="tag">愛想笑いスタッフ派遣</p>
+    <h1 id="h1">上司のギャグ、<br>私たちが<br><span class="r">笑います</span>！</h1>
+    <div class="hero-foot">
+      <p>つまらない冗談にも、ちょうどいい間で笑うプロのスタッフを派遣します。</p>
+      <a href="#contact" class="cta-big">無料で相談する<span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="service" aria-labelledby="h-service">
+  <div class="wrap">
+    <p class="eyebrow">Service</p>
+    <h2 id="h-service">アイソワライの3つの特長</h2>
+    <div class="feat">
+      <div><p class="huge" aria-hidden="true">0.4<small>秒</small></p><p class="huge-cap">オチから笑い声までの時間。早すぎず、遅すぎず。</p></div>
+      <ul>
+        <li><h3>絶妙なタイミング</h3><p>オチの0.4秒後に笑います。早すぎず、遅すぎず。</p></li>
+        <li><h3>自然な笑い声</h3><p>研修で「本当に面白かった顔」を身につけています。</p></li>
+        <li><h3>どんな場面でも</h3><p>会議、飲み会、朝礼、ゴルフ。どこでも駆けつけます。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-flow">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="h-flow">ご利用の流れ</h2>
+    <div class="steps">
+      <div class="step"><p class="n">01</p><h3>お申し込み</h3><p>日時と場所、上司のお名前をお知らせください。</p></div>
+      <div class="step"><p class="n">02</p><h3>事前調査</h3><p>上司の持ちネタを事前に把握します。</p></div>
+      <div class="step"><p class="n">03</p><h3>当日、笑います</h3><p>あなたの隣で、誰よりも先に笑います。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec price-sec" id="price" aria-labelledby="h-price">
+  <div class="wrap">
+    <p class="eyebrow">Price</p>
+    <h2 id="h-price">料金プラン</h2>
+    <div class="plans">
+      <div class="plan"><h3>スポット</h3><p class="amt">3,000<small>円</small></p><p class="per">1回（2時間まで）</p><ul><li>1回の派遣</li><li>研修済みスタッフ</li></ul></div>
+      <div class="plan pop"><span class="tab">いちばん人気</span><h3>月額</h3><p class="amt">12,000<small>円</small></p><p class="per">月4回まで</p><ul><li>持ちネタ調査つき</li><li>同じスタッフを指名できる</li></ul></div>
+    </div>
+    <div class="corp"><div><h3>法人</h3><p>社員旅行・忘年会の常駐は、要相談です。</p></div><a class="pill" href="#contact">相談する →</a></div>
+  </div>
+</section>
+
+<section class="sec" id="voice" aria-labelledby="h-voice">
+  <div class="wrap">
+    <p class="eyebrow">Voices</p>
+    <h2 id="h-voice">お客様の声</h2>
+    <div class="voices">
+      <blockquote class="voice"><q>部長が上機嫌で、会議が10分早く終わりました。</q><p>30代・営業</p></blockquote>
+      <blockquote class="voice"><q>忘年会で一発ギャグの空気が凍らなくなりました。</q><p>20代・事務</p></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="h-faq">よくある質問</h2>
+    <div class="qa">
+      <h3><span>Q.</span> 本当に面白くなくても笑うのですか？</h3><p>A. はい。それが私たちの仕事です。</p>
+      <h3><span>Q.</span> 笑いすぎて怪しまれませんか？</h3><p>A. 声の大きさは、上司との関係に合わせて3段階で調整します。</p>
+      <h3><span>Q.</span> 同じネタを2回言われたら？</h3><p>A. 2回目も、初めて聞いたように笑います。</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="panel">
+    <p class="eyebrow">Contact</p>
+    <h2 id="h-contact">お問い合わせ</h2>
+    <p>まずはお気軽にご相談ください。</p>
+    <form class="form" onsubmit="alert('架空のサービスのため、送信されません');return false;"><label for="em" class="sr" style="position:absolute;left:-999px">メールアドレス</label><input id="em" type="email" placeholder="メールアドレス" required><button>送信する</button></form>
+    <p class="form-note">送信しても、どこにも届きません（架空のため）。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-name">アイソワライ</p>
+    <div class="foot-row"><a href="#service">サービス</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="#contact">お問い合わせ</a><span>© 株式会社アイソワライ（架空）</span></div>
+    <p class="foot-fic">架空のサービスです。実在の会社・人物とは関係ありません。このページは、Claude Code のスキル「lp-parts-scout」で見た目を直した見本です。<a href="https://github.com/hanimaru1121/claude-skills">GitHub で見る</a></p>
+  </div>
+  <div class="faces" aria-hidden="true" id="faces"></div>
+</footer>
+<script>
+(function(){var c=['#FF4A1C','#141414','#8FD3FF','#2FB67C','#FF9EC4','#F2EDE3','#FFFFFF'],f=document.getElementById('faces'),h='';
+for(var i=0;i<30;i++){var b=c[i%c.length],k=(b==='#141414')?'#FFD23F':'#141414',r=(i*37)%3;
+h+='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="'+b+'" stroke="#141414" stroke-width="1.5"/><circle cx="14" cy="16" r="2.4" fill="'+k+'"/><circle cx="26" cy="16" r="2.4" fill="'+k+'"/><path d="M11 '+(22+r)+' Q20 '+(30+r*2)+' 29 '+(22+r)+'" stroke="'+k+'" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';}
+f.innerHTML=h;})();
+</script>
+</body>
+</html>
