@@ -99,6 +99,15 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/compose.py spec.py   # 
   - 叫び・驚き → `fx: ["shake", "flash", "pulse"]`（叫びの吹き出しが出た瞬間に揺れる）
   - 焦り → `drops`（汗が落ちる）、うれしい・オチ → `sparkles`＋`fx: ["bob"]`、締め → `zoom_out`
   - 吹き出しの出る順・秒は `"at"` で調整（1つ0.9秒あれば読める）
+- **瞬き・口パク（キャラが少しだけ動く）**：頼まれたとき、または「キャラも少し動かしたい」と言われたときだけ。アニメにはせず、エフェクトとしての小さな動きにとどめる（瞬きは0.13秒、口パクはセリフが出ている間だけ）。
+  1. どのコマに付けるかを決め、**使う枚数（1コマの瞬き＝1枚、口パク＝1枚。作り直し込みの最大枚数）と今の枠を見せて OK をもらう**。目安：顔が大きく映っているコマ・セリフを言っているコマに1〜3枚。目が閉じている・顔が小さいコマには付けない
+  2. 元のコマを編集して作る（新しく描かない）。瞬き＝目だけ閉じた版、口パク＝口だけ開け閉めを逆にした版（口を開けている絵なら閉じた版）：
+     ```bash
+     ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/imagegen.sh -o panels/k1_blink.png -r panels/k1.png -e "Change ONLY the character's eyes: draw both eyes CLOSED (simple curved lines, like a blink). Keep everything else pixel-identical: same composition, framing, pose, position and size. Do not move, zoom, or redraw anything else."
+     ```
+  3. motion に `"blink": "panels/k1_blink.png"`／`"mouth": "panels/k3_mouth.png"` を足す（秒は `blink_at`・`talk` で変えられる。書き方は `scripts/motion.py` の冒頭）
+  4. `motion.py` を動かすと、元の絵と違う所（顔）だけを元の絵に重ねた版を `panels/.face/` に作り、範囲を表示する。**`panels/.face/*-check.png`（左＝元・右＝重ねた版）を必ず目で見て**、顔の位置がずれていない・目や口以外が変わっていないことを確かめる。「顔以外も大きく変わっています」と出たら、その1枚だけ作り直す（枠を使うので、作り直しも最初に見せた枚数の中で）
+  5. `--frame` で瞬きの瞬間（例：コマの開始＋0.85秒）を切り出して確認する
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/motion.py spec.py                    # motion.html（スクロールで1コマずつ動き出す Web 版。タップで再生し直し）
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/motion.py spec.py --video --frame 3.0  # その秒の画面だけ frame.png（確認用）

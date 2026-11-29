@@ -11,9 +11,15 @@
     "sparkles": [[70, 30]],                       # キラッ（コマ内の位置 % で x, y）
     "drops": [[40, 25]],                          # 汗のしずくが落ちる（位置 %）
     "dur": 4.5,                                   # このコマの秒数（省略時は吹き出しの数から自動）
-    "clip": "panels/k3.mp4"                       # AI 動画サービスで作った動画を使うときは、絵の代わりにこの動画
+    "clip": "panels/k3.mp4",                      # AI 動画サービスで作った動画を使うときは、絵の代わりにこの動画
+    "blink": "panels/k1_blink.png",               # 瞬き：目を閉じた版の絵（imagegen.sh -e で元のコマを編集）。ときどき一瞬だけ差し替える
+    "mouth": "panels/k3_mouth.png",               # 口パク：口だけ開け閉めを逆にした版の絵。セリフの吹き出しが出ている間、交互に差し替える
+    "blink_at": [0.8, 3.1],                       # 瞬きの秒（省略時は 0.8秒ごろから約2.4秒おき）
+    "talk": [[0.5, 1.0]]                          # 口パクする [開始秒, 長さ]（省略時は say/shout の吹き出しが出てから0.9秒）
   }
-  吹き出しごとに "at": 1.2 で出る秒を指定できる（省略時は 0.5秒＋0.9秒ずつ）。"""
+  吹き出しごとに "at": 1.2 で出る秒を指定できる（省略時は 0.5秒＋0.9秒ずつ）。
+  blink/mouth の絵は、元の絵と見比べて「変わった所（顔）だけ」を元の絵に重ねて使う（panels/.face/ に保存）。
+  編集で絵全体が少しずれても、背景はちらつかない。顔のずれは panels/.face/*-check.png（左＝元・右＝重ねた版）で目で確かめる。"""
 import os, sys, json, subprocess, shutil, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from manga_lib import load_spec, iter_panels, make_css, bubble, esc, find_chrome
@@ -25,20 +31,86 @@ FRAME = float(sys.argv[sys.argv.index("--frame") + 1]) if "--frame" in sys.argv 
 FPS = 30
 C = spec.COLOR
 
+def face_patch(pid, rel):
+    """編集した絵（目を閉じた版など）から、元の絵と違う所だけを切り出して元の絵に重ねた版を作る。
+    戻り値は HTML から見たパス（panels/.face/…）。作れなければ None。"""
+    import numpy as np
+    from PIL import Image, ImageFilter, ImageDraw
+    src, alt = os.path.join(D, "panels", pid + ".png"), os.path.join(D, rel)
+    if not os.path.exists(alt):
+        print(f"！ {pid}: {rel} が無いので、この動きは飛ばします"); return None
+    name = os.path.splitext(os.path.basename(rel))[0]
+    out_rel = f"panels/.face/{name}.png"; out = os.path.join(D, out_rel)
+    if os.path.exists(out) and os.path.getmtime(out) > max(os.path.getmtime(src), os.path.getmtime(alt)):
+        return out_rel
+    A = Image.open(src).convert("RGB"); B = Image.open(alt).convert("RGB")
+    if B.size != A.size:
+        print(f"！ {name}: 大きさが元の絵と違う（{B.size} → {A.size} に合わせる）。ずれやすいので check 画像をよく見る")
+        B = B.resize(A.size, Image.LANCZOS)
+    # 絵全体が数ピクセルずれていたら、いちばん合う位置に戻す（1/4 に縮めて ±16px を総当たり）
+    sm = lambda im: np.asarray(im.convert("L").resize((A.width // 4, A.height // 4)), float)
+    a4, b4 = sm(A), sm(B)
+    best = min(((np.abs(a4[4:-4, 4:-4] - np.roll(b4, (dy, dx), (0, 1))[4:-4, 4:-4]).mean(), dx, dy)
+                for dx in range(-4, 5) for dy in range(-4, 5)))
+    if best[1] or best[2]:
+        B = Image.fromarray(np.roll(np.asarray(B), (best[2] * 4, best[1] * 4), (0, 1)))
+    # 違う所（ぼかしてから大きく変わった所）を囲む
+    d = np.abs(np.asarray(A.convert("L"), float) - np.asarray(B.convert("L"), float))
+    d = np.asarray(Image.fromarray(d.clip(0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(6)), float)
+    ys, xs = np.nonzero(d > 28)
+    if len(xs) < 50:
+        print(f"！ {name}: 元の絵とほとんど違いが無い（編集が効いていない）。この動きは飛ばします"); return None
+    x0, x1 = np.percentile(xs, [0.5, 99.5]); y0, y1 = np.percentile(ys, [0.5, 99.5])
+    pad = 0.12 * max(x1 - x0, y1 - y0) + 12
+    x0, y0 = max(0, int(x0 - pad)), max(0, int(y0 - pad))
+    x1, y1 = min(A.width, int(x1 + pad)), min(A.height, int(y1 + pad))
+    area = (x1 - x0) * (y1 - y0) / (A.width * A.height)
+    mask = Image.new("L", A.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((x0 + pad / 2, y0 + pad / 2, x1 - pad / 2, y1 - pad / 2), radius=int(pad), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(pad / 3))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    Image.composite(B, A, mask).save(out)
+    # 目で確かめる用：左＝元、右＝重ねた版（重ねた範囲を少し広めに切り出す）
+    box = (max(0, x0 - 40), max(0, y0 - 40), min(A.width, x1 + 40), min(A.height, y1 + 40))
+    P = Image.open(out); cw = box[2] - box[0]
+    chk = Image.new("RGB", (cw * 2 + 10, box[3] - box[1]), "white")
+    chk.paste(A.crop(box), (0, 0)); chk.paste(P.crop(box), (cw + 10, 0))
+    chk.save(os.path.join(D, f"panels/.face/{name}-check.png"))
+    print(f"{name}: 変わった範囲 x{x0}-{x1} y{y0}-{y1}（絵の{area:.0%}）" + (f"・ずれ補正 {best[1]*4},{best[2]*4}px" if best[1] or best[2] else ""))
+    if area > 0.35:
+        print(f"！ {name}: 顔以外も大きく変わっています。編集をやり直すのがおすすめ（check 画像を確認）")
+    return out_rel
+
+def talk_windows(m, bs, ats):
+    if "talk" in m:
+        return m["talk"]
+    w = [[ats[k], 0.9] for k, b in enumerate(bs) if b.get("style") in ("say", "shout")]
+    return w or ([[ats[0], 0.9]] if ats else [[0.4, 0.9]])
+
 ORIGIN = {"tl": "10% 10%", "tr": "90% 10%", "bl": "10% 90%", "br": "90% 90%"}
 panels = []
 for i, row, p, w, h in iter_panels(spec):
-    m = p.get("motion", {})
+    m = dict(p.get("motion", {}))
     bs = p.get("bubbles", [])
     ats = [b.get("at", 0.5 + 0.9 * k) for k, b in enumerate(bs)]
     dur = m.get("dur", (max(ats) if ats else 0) + 2.2)
+    for key in ("blink", "mouth"):
+        if m.get(key) and not m.get("clip"):
+            m[key] = face_patch(p["id"], m[key])
+        else:
+            m.pop(key, None)
+    if m.get("blink"):
+        m["blink_at"] = m.get("blink_at") or [round(0.8 + 0.25 * (i % 3) + 2.4 * j, 2) for j in range(int(dur / 2.4) + 1) if 0.8 + 0.25 * (i % 3) + 2.4 * j < dur - 0.3]
+    if m.get("mouth"):
+        m["talk"] = talk_windows(m, bs, ats)
     panels.append(dict(id=p["id"], w=w, h=h, m=m, bs=bs, ats=ats, dur=dur,
                        shout=[ats[k] for k, b in enumerate(bs) if b.get("style") == "shout"]))
 
 def panel_div(k, P):
     m = P["m"]
     media = (f"<video src='{m['clip']}' muted playsinline preload='auto'></video>" if m.get("clip")
-             else f"<img src='panels/{P['id']}.png'>")
+             else f"<img src='panels/{P['id']}.png'>"
+             + "".join(f"<img class='alt {key}' src='{m[key]}'>" for key in ("blink", "mouth") if m.get(key)))
     out = [f"<div class='panel mp' id='p{k}' style='width:{P['w']}px;height:{P['h']}px'><div class='cam'>{media}</div>"]
     for x, y in m.get("sparkles", []):
         out.append(f"<div class='spk' style='left:{x}%;top:{y}%'>✦</div>")
@@ -54,6 +126,7 @@ MCSS = """
 .mp{position:relative;overflow:hidden}
 .mp .cam{position:absolute;inset:0;will-change:transform}
 .mp .cam img,.mp .cam video{width:100%;height:100%;object-fit:cover;display:block}
+.mp .cam img.alt{position:absolute;inset:0;opacity:0}
 .bw{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3}
 .spk{position:absolute;z-index:2;color:#fff7c2;font-size:34px;text-shadow:0 0 8px #ffd54a,0 0 2px #fff;transform:translate(-50%,-50%) scale(0);opacity:0}
 .drop{position:absolute;z-index:2;width:10px;height:14px;background:#bfe6ff;border:2px solid #3a7bd5;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0}
@@ -78,6 +151,10 @@ function renderPanel(k, t){
   if (fx.includes('shake')) for (const a of (P.shout.length ? P.shout : [0.4])) { const d = t - a; if (d>=0 && d<0.55){ const k2 = 1-d/0.55; sx += 7*k2*Math.sin(d*90); sy += 5*k2*Math.cos(d*77);} }
   cam.style.transform = `translate(${tx}%%,${ty}%%) scale(${s})`;
   el.style.transform = `translate(${sx}px,${sy}px)`;
+  // 瞬き：blink_at の秒から 0.13秒だけ目を閉じた絵。口パク：talk の間、0.11秒ごとに口の絵と交互
+  const bl = cam.querySelector('img.blink'), mo = cam.querySelector('img.mouth');
+  if (bl) bl.style.opacity = (m.blink_at || []).some(a => t >= a && t < a + 0.13) ? 1 : 0;
+  if (mo) mo.style.opacity = (m.talk || []).some(([a, d]) => t >= a && t < a + d && Math.floor((t - a) / 0.11) %% 2 === 0) ? 1 : 0;
   const vid = cam.querySelector('video'); if (vid && window.__frameMode) { try { vid.currentTime = Math.min(t, (vid.duration||99)-0.05); } catch(e){} }
   el.querySelectorAll('.bw').forEach((b,i) => { const [o,sc] = pop(t - P.ats[i]); b.style.opacity = o; b.style.transform = `scale(${sc})`; });
   el.querySelectorAll('.spk').forEach((sp,i) => { const d = (t - 0.8 - i*0.35) %% 1.6; const v = d<0?0:Math.sin(Math.PI*Math.min(d/0.8,1)); sp.style.opacity = v; sp.style.transform = `translate(-50%%,-50%%) scale(${0.3+0.9*v}) rotate(${d*90}deg)`; });

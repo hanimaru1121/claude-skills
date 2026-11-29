@@ -1,6 +1,6 @@
 {
   "name": "manga-maker",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "目的（マニュアル・研修・広告・SNS・体験談など）と画風を選ぶと、脚本→キャラ設定画→コマ割り→作画→縦書きの吹き出し→PDF まで会話の中で作る。画像は Codex CLI（ChatGPT プランの枠）で生成。",
   "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
   "homepage": "https://github.com/hanimaru1121/claude-skills",
