@@ -98,6 +98,20 @@ p{margin:0}
 .qa h3 span{color:var(--red)}
 .qa p{padding:0 0 26px;font-size:16px}
 
+
+/* photos — small accents */
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:72px}
+.scene{margin:0}
+.scene img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:28px;border:2px solid var(--ink)}
+.scene figcaption{margin-top:10px;font-weight:700;font-size:14px;text-align:center}
+.scene:nth-child(2) img{transform:rotate(-2deg)}.scene:nth-child(3) img{transform:rotate(2deg)}
+.price-sec .wrap{position:relative}
+.price-photo{position:absolute;right:0;top:120px;width:220px;margin:0}
+.price-photo img{display:block;width:220px;height:220px;object-fit:cover;border-radius:50%;border:2px solid var(--ink)}
+.price-photo figcaption{position:absolute;left:-18px;bottom:6px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;transform:rotate(-6deg)}
+.voice{display:flex;gap:24px;align-items:flex-start;margin:0}
+.voice img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+
 /* contact — northeasttomato */
 .contact{padding:40px 40px 110px}
 .panel{background:var(--red);color:#fff;border-radius:40px;padding:110px 40px;text-align:center;max-width:1240px;margin:0 auto}
@@ -119,6 +133,7 @@ footer{background:var(--yellow);overflow:hidden;padding:64px 0 0}
 .faces{display:flex;flex-wrap:wrap;gap:6px;margin-top:56px;padding:0 6px 6px;justify-content:center}
 .faces svg{width:clamp(44px,5.2vw,78px);height:auto}
 
+@media (max-width:1180px){.price-photo{display:none}}
 @media (max-width:860px){
   .wrap{padding:0 22px}
   .nav{padding:14px 22px;grid-template-columns:auto 1fr}.nav .l{display:none}
@@ -132,8 +147,13 @@ footer{background:var(--yellow);overflow:hidden;padding:64px 0 0}
   .steps{grid-template-columns:1fr}
   .step,.step+.step{padding:24px 0;border-left:0;border-top:2px dotted var(--ink)}
   .step .n{font-size:84px}
-  .plans,.voices{grid-template-columns:1fr}
+  .plans,.voices{grid-template-columns:minmax(0,1fr)}
+  .voice{padding:32px 24px}
   .corp{border-radius:28px;flex-direction:column;align-items:flex-start;padding:24px}
+  .scenes{grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+  .price-photo{display:none}
+  .voice img{width:64px;height:64px}
+  .voice{gap:16px}
   .contact{padding:20px 14px 76px}
   .panel{padding:72px 22px;border-radius:28px}
 }
@@ -172,6 +192,12 @@ footer{background:var(--yellow);overflow:hidden;padding:64px 0 0}
         <li><h3>どんな場面でも</h3><p>会議、飲み会、朝礼、ゴルフ。どこでも駆けつけます。</p></li>
       </ul>
     </div>
+    <div class="scenes">
+      <figure class="scene"><img src="img/meeting.jpg" width="900" height="506" loading="lazy" alt="会議で上司の冗談に笑うスタッフ"><figcaption>会議</figcaption></figure>
+      <figure class="scene"><img src="img/izakaya.jpg" width="900" height="506" loading="lazy" alt="飲み会で上司と一緒に笑うスタッフ"><figcaption>飲み会</figcaption></figure>
+      <figure class="scene"><img src="img/chorei.jpg" width="900" height="506" loading="lazy" alt="朝礼で上司の話に笑うスタッフ"><figcaption>朝礼</figcaption></figure>
+      <figure class="scene"><img src="img/golf.jpg" width="900" height="506" loading="lazy" alt="ゴルフ場で上司の冗談に拍手して笑うスタッフ"><figcaption>ゴルフ</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -191,6 +217,7 @@ footer{background:var(--yellow);overflow:hidden;padding:64px 0 0}
   <div class="wrap">
     <p class="eyebrow">Price</p>
     <h2 id="h-price">料金プラン</h2>
+    <figure class="price-photo"><img src="img/golf.jpg" width="900" height="506" loading="lazy" alt="ゴルフ場で笑う上司とスタッフ" style="object-position:70% 40%"><figcaption>ゴルフも対応</figcaption></figure>
     <div class="plans">
       <div class="plan"><h3>スポット</h3><p class="amt">3,000<small>円</small></p><p class="per">1回（2時間まで）</p><ul><li>1回の派遣</li><li>研修済みスタッフ</li></ul></div>
       <div class="plan pop"><span class="tab">いちばん人気</span><h3>月額</h3><p class="amt">12,000<small>円</small></p><p class="per">月4回まで</p><ul><li>持ちネタ調査つき</li><li>同じスタッフを指名できる</li></ul></div>
@@ -204,8 +231,8 @@ footer{background:var(--yellow);overflow:hidden;padding:64px 0 0}
     <p class="eyebrow">Voices</p>
     <h2 id="h-voice">お客様の声</h2>
     <div class="voices">
-      <blockquote class="voice"><q>部長が上機嫌で、会議が10分早く終わりました。</q><p>30代・営業</p></blockquote>
-      <blockquote class="voice"><q>忘年会で一発ギャグの空気が凍らなくなりました。</q><p>20代・事務</p></blockquote>
+      <blockquote class="voice"><img src="img/meeting.jpg" width="900" height="506" loading="lazy" alt="会議で笑う社員" style="object-position:62% 30%"><div><q>部長が上機嫌で、会議が10分早く終わりました。</q><p>30代・営業</p></div></blockquote>
+      <blockquote class="voice"><img src="img/izakaya.jpg" width="900" height="506" loading="lazy" alt="飲み会で笑う社員" style="object-position:88% 25%"><div><q>忘年会で一発ギャグの空気が凍らなくなりました。</q><p>20代・事務</p></div></blockquote>
     </div>
   </div>
 </section>

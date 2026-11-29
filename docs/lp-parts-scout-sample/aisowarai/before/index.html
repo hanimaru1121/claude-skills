@@ -1,119 +1,134 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>株式会社アイソワライ｜愛想笑いスタッフ派遣（架空）</title>
 <style>
-:root{--bg:#fffaf0;--ink:#2b2a33;--main:#f59e0b;--main-d:#d97706;--sub:#fde68a;--card:#fff;--line:#f1e3bf}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-h2{font-size:1.7rem;text-align:center;margin-bottom:40px}
-h2::after{content:"";display:block;width:56px;height:4px;background:var(--main);margin:12px auto 0;border-radius:2px}
-.btn{display:inline-block;background:var(--main);color:#fff;font-weight:700;padding:16px 36px;border-radius:999px;text-decoration:none;border:0;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 0 var(--main-d)}
-.btn:hover{background:var(--main-d)}
-.hero{background:linear-gradient(160deg,var(--sub),#fff7dc);text-align:center;padding:96px 0 88px}
-.hero .face{font-size:4rem;line-height:1}
-.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);margin:16px 0;line-height:1.3}
-.hero p{font-size:1.1rem;margin-bottom:32px}
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
-.card h3{margin-bottom:8px;font-size:1.15rem}
-.icon{width:48px;height:48px;border-radius:50%;background:var(--sub);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--main-d);margin-bottom:12px}
-.steps{counter-reset:s;list-style:none;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative}
-.steps li::before{content:counter(s);position:absolute;top:-16px;left:20px;width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;text-align:center;line-height:36px}
-.steps h3{margin-bottom:8px}
-.alt{background:#fff3cf}
-.price{text-align:center}
-.price .amt{font-size:2rem;font-weight:800;color:var(--main-d);margin:8px 0 0}
-.price .unit{font-size:.9rem;color:#6b6872}
-.price p{margin-top:12px}
-.voice blockquote{font-size:1.1rem;font-weight:700}
-.voice cite{display:block;margin-top:10px;font-style:normal;font-size:.9rem;color:#6b6872}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
-summary{font-weight:700;cursor:pointer}
-details p{margin-top:10px}
-form{max-width:520px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap}
-input[type=email]{flex:1 1 260px;padding:16px;border:2px solid var(--line);border-radius:999px;font-size:1rem}
-.contact{text-align:center}
-.contact p{margin-bottom:24px}
-footer{background:var(--ink);color:#ddd;text-align:center;padding:28px 20px;font-size:.85rem}
+body{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#333;line-height:1.7;background:#fff}
+section{padding:64px 20px}
+.inner{max-width:960px;margin:0 auto}
+h2{font-size:28px;text-align:center;margin-bottom:36px}
+.slider{position:relative;height:70vh;min-height:420px;overflow:hidden;background:#222}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slider::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.hero-text{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
+.hero-text h1{font-size:clamp(28px,6vw,52px);margin-bottom:16px}
+.hero-text p{font-size:clamp(15px,2.5vw,20px);margin-bottom:28px}
+.btn{display:inline-block;background:#f5a623;color:#fff;text-decoration:none;font-weight:bold;padding:14px 32px;border-radius:999px;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:#e0941a}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:rgba(255,255,255,.3);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.arrow:hover{background:rgba(255,255,255,.5)}
+.prev{left:16px}.next{right:16px}
+.dots{position:absolute;bottom:16px;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:10px}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer}
+.dots button.active{background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{background:#fff8ec;border-radius:12px;padding:28px 24px}
+.card h3{font-size:20px;margin-bottom:8px}
+.bg{background:#faf6ef}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.step{background:#fff;border-radius:12px;padding:28px 24px}
+.step .num{display:inline-block;width:36px;height:36px;line-height:36px;text-align:center;border-radius:50%;background:#f5a623;color:#fff;font-weight:bold;margin-bottom:10px}
+.step h3{font-size:19px;margin-bottom:6px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.plan{border:2px solid #f0e2c8;border-radius:12px;padding:28px 24px;text-align:center}
+.plan h3{font-size:20px;margin-bottom:8px}
+.price{font-size:30px;font-weight:bold;color:#d9820b;margin-bottom:8px}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.voice{background:#fff;border-radius:12px;padding:24px}
+.voice small{display:block;margin-top:10px;color:#777}
+.faq{max-width:720px;margin:0 auto}
+.faq dt{font-weight:bold;margin-top:20px}
+.faq dd{margin-top:4px;padding-left:1em}
+#contact{text-align:center}
+#contact p{margin-bottom:20px}
+#contact form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#contact input{padding:12px 14px;font-size:16px;border:1px solid #ccc;border-radius:8px;width:min(320px,100%)}
+footer{background:#333;color:#ddd;text-align:center;padding:28px 20px;font-size:13px}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="face" aria-hidden="true">😄</div>
+<div class="slider" id="slider">
+  <div class="slide active"><img src="img/meeting.jpg" alt="会議で上司の冗談に笑う社員"></div>
+  <div class="slide"><img src="img/izakaya.jpg" alt="飲み会の様子"></div>
+  <div class="slide"><img src="img/chorei.jpg" alt="朝礼の様子"></div>
+  <div class="slide"><img src="img/golf.jpg" alt="ゴルフの様子"></div>
+  <div class="hero-text">
     <h1>上司のギャグ、私たちが笑います！</h1>
     <p>つまらない冗談にも、ちょうどいい間で笑うプロのスタッフを派遣します。</p>
     <a class="btn" href="#contact">無料で相談する</a>
   </div>
-</header>
+  <button class="arrow prev" type="button" aria-label="前の写真">&#8249;</button>
+  <button class="arrow next" type="button" aria-label="次の写真">&#8250;</button>
+  <div class="dots"></div>
+</div>
 
 <section>
-  <div class="wrap">
+  <div class="inner">
     <h2>3つの特長</h2>
-    <div class="grid g3">
-      <div class="card"><div class="icon">1</div><h3>絶妙なタイミング</h3><p>オチの0.4秒後に笑います。早すぎず、遅すぎず。</p></div>
-      <div class="card"><div class="icon">2</div><h3>自然な笑い声</h3><p>研修で「本当に面白かった顔」を身につけています。</p></div>
-      <div class="card"><div class="icon">3</div><h3>どんな場面でも</h3><p>会議、飲み会、朝礼、ゴルフ。どこでも駆けつけます。</p></div>
+    <div class="cards">
+      <div class="card"><h3>①絶妙なタイミング</h3><p>オチの0.4秒後に笑います。早すぎず、遅すぎず。</p></div>
+      <div class="card"><h3>②自然な笑い声</h3><p>研修で「本当に面白かった顔」を身につけています。</p></div>
+      <div class="card"><h3>③どんな場面でも</h3><p>会議、飲み会、朝礼、ゴルフ。どこでも駆けつけます。</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
+<section class="bg">
+  <div class="inner">
     <h2>ご利用の流れ</h2>
-    <ol class="steps">
-      <li><h3>お申し込み</h3><p>日時と場所、上司のお名前をお知らせください。</p></li>
-      <li><h3>事前調査</h3><p>上司の持ちネタを事前に把握します。</p></li>
-      <li><h3>当日、笑います</h3><p>あなたの隣で、誰よりも先に笑います。</p></li>
-    </ol>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>お申し込み</h3><p>日時と場所、上司のお名前をお知らせください。</p></div>
+      <div class="step"><span class="num">2</span><h3>事前調査</h3><p>上司の持ちネタを事前に把握します。</p></div>
+      <div class="step"><span class="num">3</span><h3>当日、笑います</h3><p>あなたの隣で、誰よりも先に笑います。</p></div>
+    </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="inner">
     <h2>料金プラン</h2>
-    <div class="grid g3">
-      <div class="card price"><h3>スポット</h3><div class="amt">3,000円</div><div class="unit">1回</div><p>2時間まで</p></div>
-      <div class="card price"><h3>月額</h3><div class="amt">12,000円</div><div class="unit">月4回まで</div><p>持ちネタ調査つき</p></div>
-      <div class="card price"><h3>法人</h3><div class="amt">要相談</div><div class="unit">&nbsp;</div><p>社員旅行・忘年会の常駐</p></div>
+    <div class="plans">
+      <div class="plan"><h3>スポット</h3><div class="price">3,000円</div><p>1回／2時間まで</p></div>
+      <div class="plan"><h3>月額</h3><div class="price">12,000円</div><p>月4回まで／持ちネタ調査つき</p></div>
+      <div class="plan"><h3>法人</h3><div class="price">要相談</div><p>社員旅行・忘年会の常駐</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt voice">
-  <div class="wrap">
+<section class="bg">
+  <div class="inner">
     <h2>お客様の声</h2>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-      <div class="card"><blockquote>「部長が上機嫌で、会議が10分早く終わりました。」</blockquote><cite>30代・営業</cite></div>
-      <div class="card"><blockquote>「忘年会で一発ギャグの空気が凍らなくなりました。」</blockquote><cite>20代・事務</cite></div>
+    <div class="voices">
+      <div class="voice"><p>「部長が上機嫌で、会議が10分早く終わりました。」</p><small>30代・営業</small></div>
+      <div class="voice"><p>「忘年会で一発ギャグの空気が凍らなくなりました。」</p><small>20代・事務</small></div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap" style="max-width:720px">
+  <div class="inner">
     <h2>よくある質問</h2>
-    <details open><summary>本当に面白くなくても笑うのですか？</summary><p>はい。それが私たちの仕事です。</p></details>
-    <details open><summary>笑いすぎて怪しまれませんか？</summary><p>声の大きさは、上司との関係に合わせて3段階で調整します。</p></details>
-    <details open><summary>同じネタを2回言われたら？</summary><p>2回目も、初めて聞いたように笑います。</p></details>
+    <dl class="faq">
+      <dt>本当に面白くなくても笑うのですか？</dt><dd>はい。それが私たちの仕事です。</dd>
+      <dt>笑いすぎて怪しまれませんか？</dt><dd>声の大きさは、上司との関係に合わせて3段階で調整します。</dd>
+      <dt>同じネタを2回言われたら？</dt><dd>2回目も、初めて聞いたように笑います。</dd>
+    </dl>
   </div>
 </section>
 
-<section class="alt contact" id="contact">
-  <div class="wrap">
+<section class="bg" id="contact">
+  <div class="inner">
     <h2>お問い合わせ</h2>
     <p>まずはお気軽にご相談ください。</p>
     <form onsubmit="return false">
-      <input type="email" placeholder="メールアドレス" aria-label="メールアドレス">
+      <input type="email" name="email" placeholder="メールアドレス" aria-label="メールアドレス" required>
       <button class="btn" type="submit">送信</button>
     </form>
   </div>
@@ -121,5 +136,30 @@ footer{background:var(--ink);color:#ddd;text-align:center;padding:28px 20px;font
 
 <footer>© 株式会社アイソワライ（架空のサービスです。実在の会社・人物とは関係ありません）</footer>
 
+<script>
+(function(){
+  var slider=document.getElementById('slider');
+  var slides=slider.querySelectorAll('.slide');
+  var dotsBox=slider.querySelector('.dots');
+  var cur=0,timer;
+  var dots=[];
+  slides.forEach(function(_,i){
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label',(i+1)+'枚目');
+    b.addEventListener('click',function(){go(i);restart();});
+    dotsBox.appendChild(b);dots.push(b);
+  });
+  function go(n){
+    slides[cur].classList.remove('active');dots[cur].classList.remove('active');
+    cur=(n+slides.length)%slides.length;
+    slides[cur].classList.add('active');dots[cur].classList.add('active');
+  }
+  function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1);},4500);}
+  slider.querySelector('.prev').addEventListener('click',function(){go(cur-1);restart();});
+  slider.querySelector('.next').addEventListener('click',function(){go(cur+1);restart();});
+  dots[0].classList.add('active');
+  restart();
+})();
+</script>
 </body>
 </html>
