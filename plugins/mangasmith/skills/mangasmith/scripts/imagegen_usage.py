@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """imagegen の利用枠（Codex = ChatGPT プランの 5時間枠・週枠）を記録・表示する。
-記録は ~/.local/state/manga-maker/imagegen-ledger.jsonl（XDG_STATE_HOME があればその下）。
+記録は ~/.local/state/mangasmith/imagegen-ledger.jsonl（XDG_STATE_HOME があればその下）。
 
   imagegen_usage.py record <rollout.jsonl> <枚数>   生成1回分を台帳に追記して表示（imagegen.sh が呼ぶ）
   imagegen_usage.py status                          台帳の最新値から今の残りを表示（Codex は呼ばない）
@@ -15,7 +15,11 @@ from datetime import datetime
 from pathlib import Path
 
 import os
-LEDGER = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "manga-maker/imagegen-ledger.jsonl"
+LEDGER = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "mangasmith/imagegen-ledger.jsonl"
+_OLD = LEDGER.parent.parent / "manga-maker/imagegen-ledger.jsonl"  # 旧名 manga-maker のころの記録を引き継ぐ
+if not LEDGER.exists() and _OLD.exists():
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_bytes(_OLD.read_bytes())
 DEFAULT_PER_IMAGE = {"p": 1.0, "s": 0.25}  # 実測が溜まるまでの仮値（%/枚）
 WEEKDAYS = "月火水木金土日"
 

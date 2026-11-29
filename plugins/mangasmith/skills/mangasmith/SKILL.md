@@ -1,20 +1,20 @@
 ---
-name: manga-maker
-description: 目的（マニュアル・研修・広告PR・事業紹介・SNS・自伝・エンタメ）と画風（少年・少女・青年・4コマ・アメコミ・Webtoon・白黒/カラー）を指定して、脚本→キャラ設定画→コマ割り→作画→縦書きの吹き出し→PDF までを会話の中で作る。画像は同梱の imagegen.sh（Codex CLI＝ChatGPT プランの枠・追加費用なし）。4コマから数十ページまで。「漫画を作って」「マンガにして」「4コマ作って」「マニュアルを漫画で」「研修用の漫画」「〜を漫画で説明」「漫画風の広告」「体験談を漫画に」「モーションコミック」「動く漫画」「漫画を動画に」「/manga-maker」で起動。モーションコミック（コマの絵や吹き出しが動く Web ページ／縦動画 MP4）も指定すれば作る。コマ割りもセリフも無い1枚絵のイラスト・写真風の画像・バナーだけの依頼には使わない。
+name: mangasmith
+description: 目的（マニュアル・研修・広告PR・事業紹介・SNS・自伝・エンタメ）と画風（少年・少女・青年・4コマ・アメコミ・Webtoon・白黒/カラー）を指定して、脚本→キャラ設定画→コマ割り→作画→縦書きの吹き出し→PDF までを会話の中で作る。画像は同梱の imagegen.sh（Codex CLI＝ChatGPT プランの枠・追加費用なし）。4コマから数十ページまで。「漫画を作って」「マンガにして」「4コマ作って」「マニュアルを漫画で」「研修用の漫画」「〜を漫画で説明」「漫画風の広告」「体験談を漫画に」「モーションコミック」「動く漫画」「漫画を動画に」「漫作くん」「/mangasmith」で起動。モーションコミック（コマの絵や吹き出しが動く Web ページ／縦動画 MP4）も指定すれば作る。コマ割りもセリフも無い1枚絵のイラスト・写真風の画像・バナーだけの依頼には使わない。
 ---
 
-# 漫画づくり（manga-maker）
+# 漫画づくり（漫作くん／mangasmith）
 
 Claude が「脚本家・コマ割り・作画の指示・検品・写植」を全部やる。絵は gpt-image-2（Codex CLI 経由・ChatGPT プランの枠）に1コマずつ描かせ、**文字は絵に描かせず**、HTML の縦書きで後から重ねる（誤字・文字崩れが出ない）。
 
-- スクリプト：`${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/`（`gen.py`＝コマ生成、`compose.py`＝ページ組み・PDF・一覧、`motion.py`＝動く漫画、`sound.py`＝音、`imagegen.sh`＝画像1枚の生成）
-- ひな形：`${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/templates/` の `spec-4koma.py`（4コマ・動きの指定つき）、`spec-4koma-en.py`（その英語版）、`spec-pages-example.py`（8ページの完成例）
+- スクリプト：`${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/`（`gen.py`＝コマ生成、`compose.py`＝ページ組み・PDF・一覧、`motion.py`＝動く漫画、`sound.py`＝音、`imagegen.sh`＝画像1枚の生成）
+- ひな形：`${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/templates/` の `spec-4koma.py`（4コマ・動きの指定つき）、`spec-4koma-en.py`（その英語版）、`spec-pages-example.py`（8ページの完成例）
 - 作業フォルダ：今のプロジェクトの `manga/<英字slug>/`（`spec.py`・設定画・`panels/`・`pages/`・`manga.pdf`）
 
 ## 手順
 
 ### 1. 決める（聞きすぎない。会話から取れるものは取り、決め打ちは最後に一言添える）
-**選択式フォーム**：「漫画作って」だけで条件が決まっていないとき、フォームを出せる環境（Claude デスクトップアプリの `mcp__visualize__show_widget` がある）なら、`${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/form.html` の中身をそのまま出す（title: `manga_details_form`。初回は先に `mcp__visualize__read_me` を modules `["elicitation"]` で呼ぶ）。会話で既に分かっている項目はその `elicit-group` を削ってから出す（全部分かっていればフォームは出さない）。答えは次のメッセージで「Manga details — Purpose: … · Style: … · …」の1行で届く。Skip なら決め打ちで進めて最後に一言添える。フォームが出せない環境では AskUserQuestion で目的・画風・長さの3問だけ聞く。
+**選択式フォーム**：「漫画作って」だけで条件が決まっていないとき、フォームを出せる環境（Claude デスクトップアプリの `mcp__visualize__show_widget` がある）なら、`${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/form.html` の中身をそのまま出す（title: `manga_details_form`。初回は先に `mcp__visualize__read_me` を modules `["elicitation"]` で呼ぶ）。会話で既に分かっている項目はその `elicit-group` を削ってから出す（全部分かっていればフォームは出さない）。答えは次のメッセージで「Manga details — Purpose: … · Style: … · …」の1行で届く。Skip なら決め打ちで進めて最後に一言添える。フォームが出せない環境では AskUserQuestion で目的・画風・長さの3問だけ聞く。
 - **目的**（下の表）→ 構成・セリフ量・ページ数が決まる
 - **画風**（下の表）・カラー/白黒・参考画像の有無
 - **長さ**：4コマ／2〜4ページ／8ページ前後／それ以上
@@ -58,21 +58,21 @@ Claude が「脚本家・コマ割り・作画の指示・検品・写植」を�
 
 繰り返し出る人物は**脇役（客・家族など）も含めて全員**、正面全身＋表情3つの設定画を先に作る。2〜3人ずつ1枚にまとめてよい。
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/imagegen.sh -o charsheet.png -a landscape "Character reference sheet ... white background, no text, no labels. Character 1: ... Character 2: ..."
+${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/imagegen.sh -o charsheet.png -a landscape "Character reference sheet ... white background, no text, no labels. Character 1: ... Character 2: ..."
 ```
 目で見て確認してから次へ。`CHARACTERS` に `sheet`（ファイル名）と `desc`（英語の見た目の説明）を書く。
 
 ### 4. コマを生成する
 枚数と枠の消費を一言伝えてから流す（1枚≒5時間枠の約1%。8ページ27コマで約20%。プランで変わる）。
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/gen.py spec.py          # 無いコマだけ
-DRY=1 python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/gen.py spec.py    # 指示文だけ表示（確認用）
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/gen.py spec.py          # 無いコマだけ
+DRY=1 python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/gen.py spec.py    # 指示文だけ表示（確認用）
 ```
 10コマ以上はバックグラウンドで流す（4枚並列で27コマ約9分）。Bash の timeout は長めに（600000）。
 
 ### 5. 検品（ここを飛ばさない）
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/compose.py spec.py --review   # review.png（コマID付きの一覧）
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/compose.py spec.py --review   # review.png（コマID付きの一覧）
 ```
 全コマを目で見て、次をチェックする。
 1. **話のつじつま**：まだ起きていないもの（注文前の料理・開店前の客）、いないはずの人物、前後のコマと違う持ち物
@@ -82,13 +82,13 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/compose.py spec.py --re
 
 ダメなコマは `state` や `cast` を直して、そのコマだけ作り直す（他のコマには触れない）。
 ```bash
-ONLY=2c,4a python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/gen.py spec.py
+ONLY=2c,4a python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/gen.py spec.py
 ```
-細部だけ直したいときは編集：`${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/imagegen.sh -o panels/2c-v2.png -e -r panels/2c.png -r <設定画> "Edit: ..."` → 良ければ `panels/2c.png` に置き換え。
+細部だけ直したいときは編集：`${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/imagegen.sh -o panels/2c-v2.png -e -r panels/2c.png -r <設定画> "Edit: ..."` → 良ければ `panels/2c.png` に置き換え。
 
 ### 6. ページに組んで出す
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/compose.py spec.py   # pages/pageN.png・manga.pdf・contact.png
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/compose.py spec.py   # pages/pageN.png・manga.pdf・contact.png
 ```
 ページ画像を目で見て、吹き出しが顔や大事な物を隠していたら `dx`/`dy`/`small` で直して組み直す（数十秒）。完成したら PDF と一覧（4コマなら pages/page1.png）の場所を伝え（ファイルを見せる道具があれば見せる）、所要時間・画像枚数・枠の消費を添える。SNS への投稿・公開はしない（依頼者が自分で行う）。
 
@@ -103,20 +103,20 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/compose.py spec.py   # 
   1. どのコマに付けるかを決め、**使う枚数（1コマの瞬き＝1枚、口パク＝1枚。作り直し込みの最大枚数）と今の枠を見せて OK をもらう**。目安：顔が大きく映っているコマ・セリフを言っているコマに1〜3枚。目が閉じている・顔が小さいコマには付けない
   2. 元のコマを編集して作る（新しく描かない）。瞬き＝目だけ閉じた版、口パク＝口だけ開け閉めを逆にした版（口を開けている絵なら閉じた版）：
      ```bash
-     ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/imagegen.sh -o panels/k1_blink.png -r panels/k1.png -e "Change ONLY the character's eyes: draw both eyes CLOSED (simple curved lines, like a blink). Keep everything else pixel-identical: same composition, framing, pose, position and size. Do not move, zoom, or redraw anything else."
+     ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/imagegen.sh -o panels/k1_blink.png -r panels/k1.png -e "Change ONLY the character's eyes: draw both eyes CLOSED (simple curved lines, like a blink). Keep everything else pixel-identical: same composition, framing, pose, position and size. Do not move, zoom, or redraw anything else."
      ```
   3. motion に `"blink": "panels/k1_blink.png"`／`"mouth": "panels/k3_mouth.png"` を足す（秒は `blink_at`・`talk` で変えられる。書き方は `scripts/motion.py` の冒頭）
   4. `motion.py` を動かすと、元の絵と違う所（顔）だけを元の絵に重ねた版を `panels/.face/` に作り、範囲を表示する。**`panels/.face/*-check.png`（左＝元・右＝重ねた版）を必ず目で見て**、顔の位置がずれていない・目や口以外が変わっていないことを確かめる。「顔以外も大きく変わっています」と出たら、その1枚だけ作り直す（枠を使うので、作り直しも最初に見せた枚数の中で）
   5. `--frame` で瞬きの瞬間（例：コマの開始＋0.85秒）を切り出して確認する
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/motion.py spec.py                    # motion.html（スクロールで1コマずつ動き出す Web 版。タップで再生し直し）
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/motion.py spec.py --video --frame 3.0  # その秒の画面だけ frame.png（確認用）
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/motion.py spec.py --video            # motion.mp4（縦1080x1920・30fps。4コマで約18秒・書き出し約1.5分）
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/motion.py spec.py                    # motion.html（スクロールで1コマずつ動き出す Web 版。タップで再生し直し）
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/motion.py spec.py --video --frame 3.0  # その秒の画面だけ frame.png（確認用）
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/motion.py spec.py --video            # motion.mp4（縦1080x1920・30fps。4コマで約18秒・書き出し約1.5分）
 ```
 - 確認は `--frame` で数か所、書き出し後は ffmpeg で数か所切り出して目視する。
 - **音（BGM・環境音・効果音）**：spec.py に `AUDIO = {"bgm": "music/bgm.mp3", "bgm_vol": 0.18, "amb_vol": 0.35}` を書くと、`--video` の最後に自動で音が入る（無音版は `motion-silent.mp4` に残る）。各コマの motion に `"amb": "city"`（環境音。同じ名前のコマはつながる）と `"sfx": [["train", 0.0], ["sounds/door.wav", 0.3, 0.5]]`（[音, コマ内の秒, 大きさ]）。吹き出し＝ポン・キラッ＝チャイム・汗＝ポタッ・叫び＝ドンは自動。書き方と音の一覧は `scripts/sound.py` の冒頭。
-  - 音だけ直すときは `python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/sound.py spec.py`（約4秒。絵の書き出しはやり直さない）
-  - 環境音（city/subway/wind/calm/crowd）と効果音（pop/chime/whoosh/rumble/train/drip/step）は ffmpeg の合成音＝「それっぽいノイズ」。初回に `~/.cache/manga-maker/synth/` に作る。
+  - 音だけ直すときは `python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/sound.py spec.py`（約4秒。絵の書き出しはやり直さない）
+  - 環境音（city/subway/wind/calm/crowd）と効果音（pop/chime/whoosh/rumble/train/drip/step）は ffmpeg の合成音＝「それっぽいノイズ」。初回に `~/.cache/mangasmith/synth/` に作る。
   - BGM は同梱していない。依頼者が権利を持つ曲（自作・購入・利用条件を確認したフリー素材）のファイルを指定してもらう。ネットから勝手にダウンロードしない。BGM が無ければ `"bgm": None` で効果音と環境音だけにする。
   - 確認は区間ごとの音量（ffmpeg の volumedetect）で：無音・音割れ（max 0dB）が無いか、環境音が BGM に埋もれていないか
 - **絵そのものを動かしたいコマ**（人物が実際に叫ぶ・振り向く）は、依頼者が使っている AI 動画サービスでそのコマの絵から3〜5秒の動画を作ってもらい、`"clip": "panels/k3.mp4"` を指定すると絵の代わりにその動画が入る。お金がかかるサービスを勝手に使わない。
@@ -137,6 +137,6 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/motion.py spec.py --vid
 
 ## 制約
 - ChatGPT プランの枠：5時間枠と週枠がある。大作（20ページ超）は何回かに分けて作る。枠切れのとき、お金のかかる経路（OpenAI API・有料の画像サービス）へ勝手に切り替えない。
-- 利用枠の記録は `~/.local/state/manga-maker/imagegen-ledger.jsonl`。「あと何枚作れる？」は `python3 ${CLAUDE_PLUGIN_ROOT}/skills/manga-maker/scripts/imagegen_usage.py status`（Codex を呼ばないので枠を使わない）。
+- 利用枠の記録は `~/.local/state/mangasmith/imagegen-ledger.jsonl`。「あと何枚作れる？」は `python3 ${CLAUDE_PLUGIN_ROOT}/skills/mangasmith/scripts/imagegen_usage.py status`（Codex を呼ばないので枠を使わない）。
 - 吹き出しのしっぽは下向き（下の吹き出しは上向き）だけ。誰の声かは置き場所で示す。
 - ページの書き出しは macOS（ヒラギノ書体・Chrome）を前提にしている。Chrome の場所が違うときは環境変数 `MANGA_CHROME` に書く。

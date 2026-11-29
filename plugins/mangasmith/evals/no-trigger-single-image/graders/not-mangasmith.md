@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?manga-maker"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?mangasmith"'
 min: 0
 max: 0
 arm: both

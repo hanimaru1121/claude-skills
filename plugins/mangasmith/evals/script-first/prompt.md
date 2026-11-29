@@ -6,7 +6,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/manga-maker:manga-maker
+/mangasmith:mangasmith
 4コマ漫画を作って。条件はこれで決まり。
 - 目的：SNS 投稿（エンタメ）
 - 画風：4コマ・デフォルメ、カラー

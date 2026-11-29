@@ -1,5 +1,5 @@
 ---
-description: 漫画の依頼で manga-maker が起動する
+description: 漫画の依頼で mangasmith が起動する
 tags: [trigger]
 runs: 2
 max_turns: 6

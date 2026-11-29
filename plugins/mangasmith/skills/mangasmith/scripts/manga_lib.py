@@ -1,4 +1,4 @@
-"""manga-maker の共通処理：spec.py の読み込みと、コマの寸法・比率の計算。"""
+"""mangasmith の共通処理：spec.py の読み込みと、コマの寸法・比率の計算。"""
 import importlib.util, os, shutil
 
 CHROME_CANDIDATES = [

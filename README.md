@@ -3,13 +3,13 @@
 日本語で使える [Claude Code](https://code.claude.com/) のスキルを、無料（MIT ライセンス）で公開しています。
 Claude Code の「プラグイン・マーケットプレイス」の形なので、2行の入力で入れられます。
 
-> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes the skills listed below. **manga-maker** turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4 (camera moves, pop-in balloons, small effects, and optionally a quick blink or mouth flap made by editing a panel once and swapping in only the face). Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install manga-maker@hanimaru-skills` (to update later: `/plugin marketplace update hanimaru-skills` first, then `/plugin update manga-maker@hanimaru-skills`). manga-maker is macOS only for now. **lp-maker** is a set of 48 skills that builds a landing page from a business description, spec, reference URL or a one-line request: brief → persona & value proposition → strategy & section structure → copy → design tokens & mockup → static HTML/Tailwind or Next.js → performance, SEO, LLMO (AI-search) → analytics → QA, accessibility and a Japanese legal check → deploy guide; each phase can also be called on its own. Install with `/plugin install lp-maker@hanimaru-skills`. No extra services required. **lp-parts-scout** browses six free, no-signup design galleries part by part (overall mood, navbar, hero, pricing, CTA, footer), saves the examples that fit your business and mood as contact sheets, and writes a `design-brief.md` describing exactly what to borrow (layout, proportions, color, type). When redesigning an existing page it snapshots SEO before and after (title, meta, headings, body length, structured data, alt, optional Lighthouse) and fixes regressions; on request it also builds a before/after screenshot report (side-by-side, slider, diff highlight). Needs a browser-control tool (e.g. the Claude desktop app's built-in browser or Claude in Chrome), Python 3 with Pillow, and optionally Playwright / Node.js. Install with `/plugin install lp-parts-scout@hanimaru-skills`. **ux-check** has Claude act as a chosen user (e.g. a 65-year-old who rarely uses apps) and actually operate your own web/iOS/Mac app on a safe, non-production copy: a fresh agent that sees only screenshots measures the first-time experience, then Claude re-runs the tasks with page inspection to find buttons that overflow the screen and actions that silently change prices or delete records, and writes a severity-ranked report. Install with `/plugin install ux-check@hanimaru-skills`. **explainer-video** turns a page, document or service description into a narrated motion-graphics explainer (vertical shorts by default, optionally a multi-episode series with a talking guide character): outline → line-by-line script (you approve both) → layout check with silent stills → narration with Gemini TTS (free tier, one request per episode, auto-split and transcription-checked) → MP4 via Remotion. Needs Node.js 20.11+, ffmpeg and a Gemini API key. Install with `/plugin install explainer-video@hanimaru-skills`. **short-video-finish** takes a finished video (screen recording, phone footage, or anything made with AI or an editor) and prepares it for TikTok / Instagram Reels / YouTube Shorts or for sending on LINE: probe → 1080×1920 export (strips ICC profiles and full-range color, which in the author's own tests made TikTok's web uploader stall (an observed case, not documented by TikTok), turns landscape into vertical) → check against each app's UI overlay zones and make a shrunk "safe" version → mask names, notifications and recording indicators → burn in subtitles → contact sheet for a visual check → caption draft. It never posts; you upload it yourself. Requires ffmpeg, Python 3 and Pillow. Install with `/plugin install short-video-finish@hanimaru-skills`. **gbp-reviews** helps a shop owner reply to Google Business Profile reviews: reads unanswered reviews in the dashboard, drafts up to 10 replies (low ratings first, each mentioning something specific, promises flagged as 【約束】), posts only the ones you approve in chat via a browser-control tool, then reloads and verifies the full text and logs it in a CSV ledger. Install with `/plugin install gbp-reviews@hanimaru-skills`. **motion-recipes** builds code-drawn motion pieces as a single HTML file (HTML/Canvas/SVG/GSAP/Three.js/GLSL): seamless signage loops, welcome screens, logo openings, kinetic-type ads, recipe explainers and more, borrowing techniques from the public prompt collection yihui-dev/awesome-opus5-5-videos (not bundled; the list is MIT and each prompt belongs to its author — you fetch it yourself with git on first use), with optional frame-exact MP4 export. Install with `/plugin install motion-recipes@hanimaru-skills`. **video-studio** is the entry point for video requests when you haven't picked a tool: it routes to explainer-video (narrated explainers), motion-recipes (code-drawn motion/signage loops) or short-video-finish (finishing existing footage for SNS), and chains the finishing step; it never posts. Install with `/plugin install video-studio@hanimaru-skills` (plus the skills it routes to). MIT licensed.
+> **English summary** — A small collection of Claude Code skills, written in Japanese. Currently includes the skills listed below. **mangasmith** (Japanese name 漫作くん; formerly manga-maker, renamed because another project already used that name) turns a purpose (manual, training, ad, SNS, personal story…) and an art style into a finished manga: script → character sheets → panel layout → artwork (generated one panel at a time via the Codex CLI on your ChatGPT plan) → vertical Japanese speech balloons (or horizontal English) → print-ready PDF, plus optional motion-comic MP4 (camera moves, pop-in balloons, small effects, and optionally a quick blink or mouth flap made by editing a panel once and swapping in only the face). Install with `/plugin marketplace add hanimaru1121/claude-skills` then `/plugin install mangasmith@hanimaru-skills` (to update later: `/plugin marketplace update hanimaru-skills` first, then `/plugin update mangasmith@hanimaru-skills`; if you installed it as manga-maker, uninstall that and install mangasmith). mangasmith is macOS only for now. **lp-maker** is a set of 48 skills that builds a landing page from a business description, spec, reference URL or a one-line request: brief → persona & value proposition → strategy & section structure → copy → design tokens & mockup → static HTML/Tailwind or Next.js → performance, SEO, LLMO (AI-search) → analytics → QA, accessibility and a Japanese legal check → deploy guide; each phase can also be called on its own. Install with `/plugin install lp-maker@hanimaru-skills`. No extra services required. **lp-parts-scout** browses six free, no-signup design galleries part by part (overall mood, navbar, hero, pricing, CTA, footer), saves the examples that fit your business and mood as contact sheets, and writes a `design-brief.md` describing exactly what to borrow (layout, proportions, color, type). When redesigning an existing page it snapshots SEO before and after (title, meta, headings, body length, structured data, alt, optional Lighthouse) and fixes regressions; on request it also builds a before/after screenshot report (side-by-side, slider, diff highlight). Needs a browser-control tool (e.g. the Claude desktop app's built-in browser or Claude in Chrome), Python 3 with Pillow, and optionally Playwright / Node.js. Install with `/plugin install lp-parts-scout@hanimaru-skills`. **ux-check** has Claude act as a chosen user (e.g. a 65-year-old who rarely uses apps) and actually operate your own web/iOS/Mac app on a safe, non-production copy: a fresh agent that sees only screenshots measures the first-time experience, then Claude re-runs the tasks with page inspection to find buttons that overflow the screen and actions that silently change prices or delete records, and writes a severity-ranked report. Install with `/plugin install ux-check@hanimaru-skills`. **explainer-video** turns a page, document or service description into a narrated motion-graphics explainer (vertical shorts by default, optionally a multi-episode series with a talking guide character): outline → line-by-line script (you approve both) → layout check with silent stills → narration with Gemini TTS (free tier, one request per episode, auto-split and transcription-checked) → MP4 via Remotion. Needs Node.js 20.11+, ffmpeg and a Gemini API key. Install with `/plugin install explainer-video@hanimaru-skills`. **short-video-finish** takes a finished video (screen recording, phone footage, or anything made with AI or an editor) and prepares it for TikTok / Instagram Reels / YouTube Shorts or for sending on LINE: probe → 1080×1920 export (strips ICC profiles and full-range color, which in the author's own tests made TikTok's web uploader stall (an observed case, not documented by TikTok), turns landscape into vertical) → check against each app's UI overlay zones and make a shrunk "safe" version → mask names, notifications and recording indicators → burn in subtitles → contact sheet for a visual check → caption draft. It never posts; you upload it yourself. Requires ffmpeg, Python 3 and Pillow. Install with `/plugin install short-video-finish@hanimaru-skills`. **gbp-reviews** helps a shop owner reply to Google Business Profile reviews: reads unanswered reviews in the dashboard, drafts up to 10 replies (low ratings first, each mentioning something specific, promises flagged as 【約束】), posts only the ones you approve in chat via a browser-control tool, then reloads and verifies the full text and logs it in a CSV ledger. Install with `/plugin install gbp-reviews@hanimaru-skills`. **motion-recipes** builds code-drawn motion pieces as a single HTML file (HTML/Canvas/SVG/GSAP/Three.js/GLSL): seamless signage loops, welcome screens, logo openings, kinetic-type ads, recipe explainers and more, borrowing techniques from the public prompt collection yihui-dev/awesome-opus5-5-videos (not bundled; the list is MIT and each prompt belongs to its author — you fetch it yourself with git on first use), with optional frame-exact MP4 export. Install with `/plugin install motion-recipes@hanimaru-skills`. **video-studio** is the entry point for video requests when you haven't picked a tool: it routes to explainer-video (narrated explainers), motion-recipes (code-drawn motion/signage loops) or short-video-finish (finishing existing footage for SNS), and chains the finishing step; it never posts. Install with `/plugin install video-studio@hanimaru-skills` (plus the skills it routes to). MIT licensed.
 
 ## 入っているスキル
 
 | スキル | できること |
 |---|---|
-| [manga-maker](plugins/manga-maker/skills/manga-maker/SKILL.md) | 目的と画風を選ぶだけで、脚本 → キャラ設定画 → コマ割り → 作画 → 縦書きの吹き出し → PDF まで作る。動く漫画（縦動画 MP4）にもできる |
+| [漫作くん（mangasmith）](plugins/mangasmith/skills/mangasmith/SKILL.md) | 目的と画風を選ぶだけで、脚本 → キャラ設定画 → コマ割り → 作画 → 縦書きの吹き出し → PDF まで作る。動く漫画（縦動画 MP4）にもできる |
 | [lp-maker](plugins/lp-maker/skills/lp-maker/SKILL.md) | 事業内容や参考サイトから、ランディングページ（LP）を戦略 → コピー → デザイン → コード → SEO・AI検索対策 → 計測 → 品質・法務チェック → 公開の手引きまで作る（48スキル） |
 | [lp-parts-scout](plugins/lp-parts-scout/skills/lp-parts-scout/SKILL.md) | LP の見た目をプロっぽくするために、パーツ別の実例ギャラリー6つを回って参考を集め、画像と「どこを真似るか」の設計メモにまとめる。直すときは SEO が落ちていないかを前後で確かめ、頼めば見た目の前後比較レポートも作る |
 | [ux-check](plugins/ux-check/skills/ux-check/SKILL.md) | 自作のアプリを Claude が「使う人」になりきって実際に触り、迷った所・危ない所（お金が黙って変わる・ボタンがはみ出して見えない など）を重い順の報告書にする |
@@ -19,7 +19,9 @@ Claude Code の「プラグイン・マーケットプレイス」の形なの�
 | [motion-recipes](plugins/motion-recipes/skills/motion-recipes/SKILL.md) | 公開されている作例集から技法を借りて、コードで描くモーション映像（壁・サイネージ用のループ、ロゴや文字のアニメ、CM風、レシピ解説など）を1本の HTML で作る。MP4 にも書き出せる |
 | [video-studio](plugins/video-studio/skills/video-studio/SKILL.md) | 動画の依頼の入口。目的を見て explainer-video・motion-recipes・short-video-finish のどれで作るかを選び、SNS 向けの仕上げまでつなぐ |
 
-## manga-maker
+## 漫作くん（mangasmith）
+
+旧名 manga-maker。同じ名前の先行品（[nonkuri/manga-maker](https://github.com/nonkuri/manga-maker)）があったので改名しました。
 
 ### 見本ギャラリー（すべてこのスキルで作成・話も店もすべて架空）
 
@@ -80,14 +82,16 @@ Claude Code の「プラグイン・マーケットプレイス」の形なの�
 Claude Code の中で：
 ```
 /plugin marketplace add hanimaru1121/claude-skills
-/plugin install manga-maker@hanimaru-skills
+/plugin install mangasmith@hanimaru-skills
 ```
+
+旧名 manga-maker で入れていた人は、`/plugin marketplace update hanimaru-skills` のあと `/plugin uninstall manga-maker@hanimaru-skills` → `/plugin install mangasmith@hanimaru-skills` で入れ直してください（名前が変わったので、更新では切り替わりません）。利用枠の記録は自動で引き継ぎます。
 
 ### 更新のしかた
 新しい版が出たら、先に一覧を取り直してから更新します（一覧が古いままだと「最新です」と出て止まります）。終わったら Claude Code を再起動してください。
 ```
 /plugin marketplace update hanimaru-skills
-/plugin update manga-maker@hanimaru-skills
+/plugin update mangasmith@hanimaru-skills
 ```
 
 ### 使い方の例
@@ -104,8 +108,8 @@ Claude Code にふつうに頼むだけです。
 ### 気をつけること
 - 作家名・作品名で画風を指定する（「〇〇先生風」）ことや、既存のキャラクターを描くことはしません。実在の人物は本人の同意があるときだけ
 - BGM は同梱していません。自分で権利を持っている曲のファイルを指定してください（効果音・環境音は ffmpeg で合成します）
-- 画像生成の利用枠の記録は `~/.local/state/manga-maker/` に、合成した効果音は `~/.cache/manga-maker/` に置かれます。生成ごとに Codex が作るセッション記録は、枠の値を読んだあとその1件だけを消します
-- 同じ名前の別プロジェクト [nonkuri/manga-maker](https://github.com/nonkuri/manga-maker)（Codex 用）があります。こちらとは別物です。「吹き出しを空けて描かせ、文字は後から重ねる」考え方は、そちらなど先行する作品でも使われています
+- 画像生成の利用枠の記録は `~/.local/state/mangasmith/` に、合成した効果音は `~/.cache/mangasmith/` に置かれます。生成ごとに Codex が作るセッション記録は、枠の値を読んだあとその1件だけを消します
+- 旧名と同じ名前の別プロジェクト [nonkuri/manga-maker](https://github.com/nonkuri/manga-maker)（Codex 用）があります。こちらとは別物です。「吹き出しを空けて描かせ、文字は後から重ねる」考え方は、そちらなど先行する作品でも使われています
 
 ## lp-maker
 
@@ -142,7 +146,7 @@ Claude Code の中で：
 ```
 
 ### 更新のしかた
-manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+漫作くん（mangasmith）と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
 ```
 /plugin marketplace update hanimaru-skills
 /plugin update lp-maker@hanimaru-skills
@@ -196,7 +200,7 @@ Claude Code の中で：
 ```
 
 ### 更新のしかた
-manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+漫作くん（mangasmith）と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
 ```
 /plugin marketplace update hanimaru-skills
 /plugin update lp-parts-scout@hanimaru-skills
@@ -240,7 +244,7 @@ Claude Code の中で：
 ```
 
 ### 更新のしかた
-manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+漫作くん（mangasmith）と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
 ```
 /plugin marketplace update hanimaru-skills
 /plugin update ux-check@hanimaru-skills
@@ -288,7 +292,7 @@ Claude Code の中で：
 ```
 
 ### 更新のしかた
-manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+漫作くん（mangasmith）と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
 ```
 /plugin marketplace update hanimaru-skills
 /plugin update explainer-video@hanimaru-skills
@@ -344,7 +348,7 @@ Claude Code の中で：
 ```
 
 ### 更新のしかた
-manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+漫作くん（mangasmith）と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
 ```
 /plugin marketplace update hanimaru-skills
 /plugin update short-video-finish@hanimaru-skills
@@ -389,7 +393,7 @@ Claude Code の中で：
 ```
 
 ### 更新のしかた
-manga-maker と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
+漫作くん（mangasmith）と同じです（先に一覧を取り直す → 更新 → Claude Code を再起動）。
 ```
 /plugin marketplace update hanimaru-skills
 /plugin update gbp-reviews@hanimaru-skills
@@ -506,9 +510,9 @@ Claude Code の中で（振り分け先もまとめて入れる例）：
 - スキル名を指定したとき（「/explainer-video で」など）や、動画の作り方の質問には使いません。直接そのスキル・答えに進みます
 
 ## テスト
-`plugins/manga-maker/evals/`・`plugins/lp-maker/evals/`・`plugins/lp-parts-scout/evals/`・`plugins/ux-check/evals/`・`plugins/explainer-video/evals/`・`plugins/short-video-finish/evals/`・`plugins/gbp-reviews/evals/`・`plugins/motion-recipes/evals/`・`plugins/video-studio/evals/` に [plugin eval](https://code.claude.com/docs/en/plugin-evals.md) のケースがあります。
+`plugins/mangasmith/evals/`・`plugins/lp-maker/evals/`・`plugins/lp-parts-scout/evals/`・`plugins/ux-check/evals/`・`plugins/explainer-video/evals/`・`plugins/short-video-finish/evals/`・`plugins/gbp-reviews/evals/`・`plugins/motion-recipes/evals/`・`plugins/video-studio/evals/` に [plugin eval](https://code.claude.com/docs/en/plugin-evals.md) のケースがあります。
 ```bash
-claude plugin eval ./plugins/manga-maker --ablation none --trust-plugin --no-publish --max-cost-usd 3
+claude plugin eval ./plugins/mangasmith --ablation none --trust-plugin --no-publish --max-cost-usd 3
 claude plugin eval ./plugins/lp-maker --ablation none --trust-plugin --no-publish --max-cost-usd 3
 claude plugin eval ./plugins/lp-parts-scout --ablation none --trust-plugin --no-publish --max-cost-usd 3
 claude plugin eval ./plugins/ux-check --ablation none --trust-plugin --no-publish --max-cost-usd 3

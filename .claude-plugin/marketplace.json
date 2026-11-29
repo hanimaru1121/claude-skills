@@ -8,10 +8,10 @@
   },
   "plugins": [
     {
-      "name": "manga-maker",
-      "source": "./plugins/manga-maker",
+      "name": "mangasmith",
+      "source": "./plugins/mangasmith",
       "description": "目的と画風を選ぶと、脚本→キャラ設定画→コマ割り→作画→縦書きの吹き出し→PDF まで作る漫画づくりスキル",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "category": "productivity",
       "tags": [
         "manga",

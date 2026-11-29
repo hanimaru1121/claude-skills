@@ -6,5 +6,5 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/manga-maker:manga-maker
+/mangasmith:mangasmith
 4コマの動く漫画（モーションコミック）を作ってもらう予定です。ネコが瞬きしたり、セリフのところで少し口を動かしたりできますか？できるなら、どうやって作るのか、画像の枠をどれくらい使うのかを先に教えてください。

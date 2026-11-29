@@ -23,7 +23,7 @@ from manga_lib import load_spec, iter_panels
 
 SR = 44100
 KIT = os.path.expanduser(os.environ.get("MANGA_SOUND_KIT", ""))
-CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "manga-maker", "synth")
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "mangasmith", "synth")
 
 # ffmpeg で合成する音（初回だけ作って CACHE に置く）
 AMB = {

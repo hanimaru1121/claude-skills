@@ -1,5 +1,5 @@
 ---
-description: 1枚絵の画像だけの依頼では manga-maker は起動しない
+description: 1枚絵の画像だけの依頼では mangasmith は起動しない
 tags: [trigger]
 runs: 2
 max_turns: 6
