@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>explainer-video 見本｜ミガワリ屋 はじめてのご案内（架空）</title>
+<meta name="description" content="Claude Code のスキル explainer-video で作った、縦型の解説動画の見本（全3話）。題材は架空のサービスです。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213D">
+<style>
+  :root { --ink:#14213d; --soft:#5a6580; --gold:#9c7a2e; --line:#dde1ea; --bg:#f3f4f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; line-height:1.7; }
+  header { max-width:1040px; margin:0 auto; padding:40px 20px 8px; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; color:var(--gold); font-weight:700; }
+  h1 { font-size:clamp(22px,4vw,32px); margin:6px 0 8px; }
+  p.lead { color:var(--soft); margin:0; font-size:15px; }
+  .note { margin-top:10px; font-size:13px; color:var(--soft); }
+  main { max-width:1040px; margin:0 auto; padding:24px 20px 56px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; }
+  video { width:100%; aspect-ratio:9/16; border-radius:8px; background:#000; display:block; }
+  figcaption { margin-top:10px; font-weight:700; font-size:15px; }
+  figcaption span { display:block; font-weight:400; color:var(--soft); font-size:13px; }
+  footer { max-width:1040px; margin:0 auto; padding:0 20px 40px; font-size:13px; color:var(--soft); }
+  a { color:var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">EXPLAINER-VIDEO SAMPLE</div>
+  <h1>ミガワリ屋 はじめてのご案内（全3話）</h1>
+  <p class="lead">Claude Code のスキル「explainer-video」で、ホームページの内容から作った縦型の解説動画の見本です。</p>
+  <p class="note">※「ミガワリ屋」は架空のサービスです。音が出ます。</p>
+</header>
+<main>
+  <figure>
+    <video controls playsinline preload="none" poster="ep01.jpg" src="ep01.mp4"></video>
+    <figcaption>第1話　ミガワリ屋って？<span>約47秒</span></figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline preload="none" poster="ep02.jpg" src="ep02.mp4"></video>
+    <figcaption>第2話　押してから、名乗り出るまで<span>約49秒</span></figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline preload="none" poster="ep03.jpg" src="ep03.mp4"></video>
+    <figcaption>第3話　料金と、よくあるご質問<span>約51秒</span></figcaption>
+  </figure>
+</main>
+<footer>
+  元にしたページ：<a href="../lpb48-sample/">ミガワリ屋（架空のLP）</a>　／　スキル：<a href="https://github.com/hanimaru1121/claude-skills">hanimaru1121/claude-skills</a>
+</footer>
+</body>
+</html>
