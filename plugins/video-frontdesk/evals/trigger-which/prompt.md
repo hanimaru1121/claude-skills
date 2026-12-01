@@ -1,5 +1,5 @@
 ---
-description: どれで作るか決まっていない動画の依頼で video-studio が起動する
+description: どれで作るか決まっていない動画の依頼で video-frontdesk が起動する
 tags: [trigger]
 runs: 2
 max_turns: 6

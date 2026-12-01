@@ -6,5 +6,5 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/video-studio:video-studio
+/video-frontdesk:video-frontdesk
 カフェのレジ横のモニターで一日中流す、音なしのループ映像を作りたい。店名がゆっくり浮かんで、コーヒーの湯気が動くような落ち着いた感じ。横 1920×1080。

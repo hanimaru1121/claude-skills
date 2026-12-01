@@ -117,10 +117,10 @@
       ]
     },
     {
-      "name": "video-studio",
-      "source": "./plugins/video-studio",
+      "name": "video-frontdesk",
+      "source": "./plugins/video-frontdesk",
       "description": "動画の依頼の入口。目的を見て explainer-video・motion-recipes・short-video-finish のどれで作るかを選び、SNS 向けの仕上げまでつなぐ振り分け役",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "category": "productivity",
       "tags": [
         "video",

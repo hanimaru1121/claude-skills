@@ -1,9 +1,9 @@
 ---
-name: video-studio
-description: 動画を作る依頼の「入口」。目的（内容を説明する／コードで描くモーション映像／手元の動画を仕上げる／実写風のAI映像）を見て、explainer-video・motion-recipes・short-video-finish のどれで作るかを選び、SNS 向けの仕上げまでつなぐ。「TikTok用の動画作って」「リール作りたい」「動画どれで作る？」「SNS用の動画」「縦動画を作って」「宣伝動画」「/video-studio」など、どのスキルを使うか決まっていない動画の依頼で起動する。スキル名を指定された（/explainer-video など）ときや、動画の作り方・圧縮のしかたなどの質問には使わない。
+name: video-frontdesk
+description: 動画を作る依頼の「入口」。目的（内容を説明する／コードで描くモーション映像／手元の動画を仕上げる／実写風のAI映像）を見て、explainer-video・motion-recipes・short-video-finish のどれで作るかを選び、SNS 向けの仕上げまでつなぐ。「TikTok用の動画作って」「リール作りたい」「動画どれで作る？」「SNS用の動画」「縦動画を作って」「宣伝動画」「/video-frontdesk」など、どのスキルを使うか決まっていない動画の依頼で起動する。スキル名を指定された（/explainer-video など）ときや、動画の作り方・圧縮のしかたなどの質問には使わない。
 ---
 
-# 動画づくりの入口（video-studio）
+# 動画づくりの受付係（video-frontdesk）
 
 このスキルは**選んでつなぐだけ**。作る中身は各スキルに任せ、ここに手順を書き写さない。
 

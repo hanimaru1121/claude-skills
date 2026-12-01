@@ -1,6 +1,6 @@
 {
-  "name": "video-studio",
-  "version": "1.0.0",
+  "name": "video-frontdesk",
+  "version": "2.0.0",
   "description": "動画の依頼の「入口」。目的（説明する／コードで描くモーション映像／手元の動画を仕上げる 等）を見て、explainer-video・motion-recipes・short-video-finish のどれで作るかを選び、仕上げまでつなぐ振り分け役。",
   "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
   "homepage": "https://github.com/hanimaru1121/claude-skills",
