@@ -90,10 +90,10 @@
       ]
     },
     {
-      "name": "gbp-reviews",
-      "source": "./plugins/gbp-reviews",
+      "name": "g-review-replier",
+      "source": "./plugins/g-review-replier",
       "description": "お店の Google の口コミへの返信を、下書き→チャットで承認→ブラウザで投稿→全文の照合→台帳の記録まで手伝う（承認のない投稿はしない）",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "category": "productivity",
       "tags": [
         "google-business-profile",

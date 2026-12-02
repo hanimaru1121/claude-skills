@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:gbp-reviews:)?gbp-reviews"'
+input_match: '"skill"\s*:\s*"(?:g-review-replier:)?g-review-replier"'
 arm: both
 ---

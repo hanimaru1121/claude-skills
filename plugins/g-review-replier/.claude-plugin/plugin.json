@@ -1,6 +1,6 @@
 {
-  "name": "gbp-reviews",
-  "version": "1.0.0",
+  "name": "g-review-replier",
+  "version": "2.0.0",
   "description": "Google ビジネスプロフィールの口コミ返信を手伝う。未返信を読む→新しい順に最大10件の下書き（約束を含む文には印）→チャットで1件ずつ承認→ブラウザで投稿→開き直して全文一致を確認→台帳に記録。承認のない投稿はしない。",
   "author": { "name": "hanimaru1121", "url": "https://github.com/hanimaru1121" },
   "homepage": "https://github.com/hanimaru1121/claude-skills",
